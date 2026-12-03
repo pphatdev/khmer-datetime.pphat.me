@@ -24,12 +24,13 @@ import {
     PublicHoliday,
     KHMER_HOLIDAY_NAMES
 } from '@/lib/holidays';
+import { MoonPhaseGraphic } from '@/components/date-detail-popup';
 import {
-    MoonPhaseGraphic,
+    getHolyDay,
     parseKhmerLunarDay,
     khmerPhaseNameFor,
     khmerLunarPhaseValue
-} from '@/components/date-detail-popup';
+} from '@/lib/lunar';
 
 interface DateDetailViewProps {
     year: number;
@@ -97,23 +98,19 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
         return lunarStrings ? parseKhmerLunarDay(lunarStrings.day) : null;
     }, [lunarStrings]);
 
-    // Buddhist Holy Day check
-    const isBuddhistHolyDay = useMemo(() => {
-        if (!khmerLunar) return false;
-        const { dayNum, isWaxing } = khmerLunar;
-        if (isWaxing) return dayNum === 8 || dayNum === 15;
-        return dayNum === 8 || dayNum === 14 || dayNum === 15;
-    }, [khmerLunar]);
+    // Buddhist Holy Day: ៨កើត, ១៥កើត, ៨រោច, and ដាច់ខែ (១៥រោច, or ១៤រោច only in a 29-day month)
+    const holyDay = useMemo(() => getHolyDay(selectedDate), [selectedDate]);
+    const isBuddhistHolyDay = holyDay !== null;
 
     const holyDayLabel = useMemo(() => {
-        if (!khmerLunar || !isBuddhistHolyDay) return null;
-        const { dayNum, isWaxing } = khmerLunar;
-        if (isWaxing && dayNum === 15) return 'ពេញបូណ៌មី (Full Moon - ថ្ងៃសីលធំ)';
-        if (isWaxing && dayNum === 8) return '៨កើត (Waxing Quarter - ថ្ងៃសីល)';
-        if (!isWaxing && dayNum === 8) return '៨រោច (Waning Quarter - ថ្ងៃសីល)';
-        if (!isWaxing && (dayNum === 14 || dayNum === 15)) return 'ដាច់ខែ (New Moon - ថ្ងៃសីលធំ)';
-        return 'ថ្ងៃសីល (Buddhist Holy Day)';
-    }, [khmerLunar, isBuddhistHolyDay]);
+        switch (holyDay) {
+            case 'full-moon': return 'ពេញបូណ៌មី (Full Moon - ថ្ងៃសីលធំ)';
+            case 'waxing-quarter': return '៨កើត (Waxing Quarter - ថ្ងៃសីល)';
+            case 'waning-quarter': return '៨រោច (Waning Quarter - ថ្ងៃសីល)';
+            case 'new-moon': return 'ដាច់ខែ (New Moon - ថ្ងៃសីលធំ)';
+            default: return null;
+        }
+    }, [holyDay]);
 
     const phaseValue = useMemo(() => {
         return khmerLunar ? khmerLunarPhaseValue(khmerLunar.dayNum, khmerLunar.isWaxing) : 0.5;

@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsClient } from '@/lib/hooks';
+import { classifyHolyDay, parseKhmerLunarDay } from '@/lib/lunar';
+import { dateFromCalendarPath, parseLegacyCalendarQuery, resolveCalendarDate } from '@/lib/calendar-url';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import {
     fetchCambodiaHolidays,
@@ -189,19 +191,6 @@ function CalendarGridSkeleton() {
 
 // ─── Main widget ─────────────────────────────────────────────────────────────
 
-/**
- * Parses /calendar/YYYY/MM[/DD] into a Date (first of the month when no day is given).
- */
-function parseCalendarPath(pathname: string): Date | null {
-    const parts = pathname.replace(/^\/+|\/+$/g, '').split('/');
-    if (parts[0] !== 'calendar' || parts.length < 3) return null;
-    const y = parseInt(parts[1], 10);
-    const m = parseInt(parts[2], 10) - 1;
-    if (isNaN(y) || isNaN(m) || m < 0 || m > 11) return null;
-    const d = parts[3] ? parseInt(parts[3], 10) : NaN;
-    return !isNaN(d) && d >= 1 && d <= 31 ? new Date(y, m, d) : new Date(y, m, 1);
-}
-
 export function LunarCalendarWidget({
     initialSlug,
 }: {
@@ -211,59 +200,10 @@ export function LunarCalendarWidget({
     const pathname = usePathname();
     const searchParams = useSearchParams();
 
-    // Parse initial date from initialSlug, URL path (/calendar/2026/11/24), or legacy query params
+    // Initial date: the route (server-provided slug or current path), then legacy query params, then today
     const [currentDate, setCurrentDate] = useState<Date>(() => {
-        const now = new Date();
-
-        // 1. Initial slug passed from server / static page params
-        if (initialSlug && initialSlug.length > 0) {
-            const y = parseInt(initialSlug[0], 10);
-            const m = initialSlug[1] ? parseInt(initialSlug[1], 10) - 1 : now.getMonth();
-            const d = initialSlug[2] ? parseInt(initialSlug[2], 10) : 1;
-            if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
-                return new Date(y, m, isNaN(d) ? 1 : d);
-            }
-        }
-
-        // 2. Client-side pathname (/calendar/2026/11/24 or /calendar/2026/11)
-        if (typeof window !== 'undefined') {
-            const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
-            if (parts[0] === 'calendar' && parts.length > 1) {
-                const y = parseInt(parts[1], 10);
-                const m = parts[2] ? parseInt(parts[2], 10) - 1 : now.getMonth();
-                const d = parts[3] ? parseInt(parts[3], 10) : 1;
-                if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
-                    return new Date(y, m, isNaN(d) ? 1 : d);
-                }
-            }
-        }
-
-        // 3. Fallback to legacy query parameters: ?date=YYYY-MM-DD or ?year=YYYY&month=MM
-        const dateParam = searchParams.get('date');
-        const yearParam = searchParams.get('year');
-        const monthParam = searchParams.get('month');
-
-        if (dateParam) {
-            const [y, m, d] = dateParam.split('-').map(Number);
-            if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
-                return new Date(y, m - 1, d);
-            }
-        }
-        if (yearParam || monthParam) {
-            const y = yearParam ? parseInt(yearParam, 10) : now.getFullYear();
-            let m = now.getMonth();
-            if (monthParam) {
-                if (monthParam.includes('-')) {
-                    m = parseInt(monthParam.split('-')[1], 10) - 1;
-                } else {
-                    m = parseInt(monthParam, 10) - 1;
-                }
-            }
-            if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
-                return new Date(y, m, 1);
-            }
-        }
-        return now;
+        const routePath = initialSlug?.length ? `/calendar/${initialSlug.join('/')}` : pathname;
+        return resolveCalendarDate(routePath, searchParams, new Date());
     });
 
     const mounted = useIsClient();
@@ -321,7 +261,7 @@ export function LunarCalendarWidget({
         if (localeParam && localeParam !== locale) {
             setLocale(localeParam);
         }
-        const fromPath = parseCalendarPath(pathname);
+        const fromPath = dateFromCalendarPath(pathname);
         if (fromPath) {
             setCurrentDate(fromPath);
         }
@@ -330,34 +270,9 @@ export function LunarCalendarWidget({
     // Migrate legacy query parameters (?date=, ?year=&month=) to the clean path. This only
     // rewrites the URL; the initial state already reads them, and the sync above follows the new path.
     useEffect(() => {
-        const dateParam = searchParams.get('date');
-        const yearParam = searchParams.get('year');
-        const monthParam = searchParams.get('month');
-        if (!dateParam && !yearParam && !monthParam) return;
-
-        let targetDate: Date | null = null;
-        let selDate: Date | null = null;
-        if (dateParam) {
-            const [y, m, d] = dateParam.split('-').map(Number);
-            if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
-                targetDate = new Date(y, m - 1, d);
-                selDate = targetDate;
-            }
-        } else {
-            const y = yearParam ? parseInt(yearParam, 10) : currentDate.getFullYear();
-            let m = currentDate.getMonth();
-            if (monthParam) {
-                m = monthParam.includes('-')
-                    ? parseInt(monthParam.split('-')[1], 10) - 1
-                    : parseInt(monthParam, 10) - 1;
-            }
-            if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
-                targetDate = new Date(y, m, 1);
-            }
-        }
-
-        if (targetDate) {
-            updateUrlParams(targetDate, selDate, searchParams.get('locale') || locale);
+        const legacy = parseLegacyCalendarQuery(searchParams, currentDate);
+        if (legacy) {
+            updateUrlParams(legacy.date, legacy.selected, searchParams.get('locale') || locale);
         }
     }, [searchParams, updateUrlParams, currentDate, locale]);
 
@@ -433,19 +348,18 @@ export function LunarCalendarWidget({
         const buildCell = (date: Date, isCurrentMonth: boolean): CalendarCell => {
             const dateKey = formatDateKey(date);
             const { lunarDayNum, lunarPhase } = getLunarInfo(date, dateKey);
-            const isFullMoon = lunarDayNum === "១៥" && lunarPhase.includes("កើត");
-            let isNewMoon = lunarDayNum === "១៥" && lunarPhase.includes("រោច");
-            if (!isNewMoon && lunarDayNum === "១៤" && lunarPhase.includes("រោច")) {
+            const lunarDay = parseKhmerLunarDay(`${lunarDayNum}${lunarPhase}`);
+            // The next day is only needed to tell whether ១៤រោច ends a 29-day month
+            let nextLunarDay = null;
+            if (lunarDay && !lunarDay.isWaxing && lunarDay.dayNum === 14) {
                 const nextDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
-                const nextDateKey = formatDateKey(nextDate);
-                const nextLunar = getLunarInfo(nextDate, nextDateKey);
-                if (nextLunar.lunarDayNum === "១" && nextLunar.lunarPhase.includes("កើត")) {
-                    isNewMoon = true;
-                }
+                const next = getLunarInfo(nextDate, formatDateKey(nextDate));
+                nextLunarDay = parseKhmerLunarDay(`${next.lunarDayNum}${next.lunarPhase}`);
             }
-            const isHalfMoonWaxing = lunarDayNum === "៨" && lunarPhase.includes("កើត");
-            const isHalfMoonWaning = lunarDayNum === "៨" && lunarPhase.includes("រោច");
-            const isHolyDay = isFullMoon || isNewMoon || isHalfMoonWaxing || isHalfMoonWaning;
+            const holyDay = classifyHolyDay(lunarDay, nextLunarDay);
+            const isFullMoon = holyDay === 'full-moon';
+            const isNewMoon = holyDay === 'new-moon';
+            const isHolyDay = holyDay !== null;
 
             return {
                 date,
