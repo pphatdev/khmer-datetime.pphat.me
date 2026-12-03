@@ -47,6 +47,9 @@ export const metadata: Metadata = {
         "lunar calendar",
         "luna khmer"
     ],
+    alternates: {
+        canonical: "/calendar",
+    },
     openGraph: {
         title: "Khmer Lunar Calendar 2026 & Today's Date | ប្រតិទិនចន្ទគតិខ្មែរ",
         description: "Interactive Khmer lunar calendar 2026/2025: check what day is today in Cambodia, waxing and waning moon phases, Buddhist Holy Days (ថ្ងៃសីល), and official Cambodian public holidays.",

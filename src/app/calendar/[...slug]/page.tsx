@@ -1,11 +1,33 @@
 import type { Metadata } from 'next';
 import { CalendarView } from '@/components/calendar-view';
 import { DateDetailView } from '@/components/date-detail-view';
-import { fetchCambodiaHolidays } from '@/lib/holidays';
+import { fetchCambodiaHolidays, KHMER_HOLIDAY_NAMES } from '@/lib/holidays';
+import { calendarPath, getCalendarYears } from '@/lib/site';
+
+/**
+ * Parses /calendar/YYYY[/MM[/DD]] slugs. Returns null for anything that is not a valid date.
+ */
+function parseSlug(slug: string[]): { year: number; month?: number; day?: number } | null {
+    const [y, m, d] = slug.map(part => Number(part));
+    if (!Number.isInteger(y)) return null;
+    if (slug.length === 1) return { year: y };
+    if (!Number.isInteger(m) || m < 1 || m > 12) return null;
+    if (slug.length === 2) return { year: y, month: m };
+    const daysInMonth = new Date(y, m, 0).getDate();
+    if (slug.length === 3 && Number.isInteger(d) && d >= 1 && d <= daysInMonth) {
+        return { year: y, month: m, day: d };
+    }
+    return null;
+}
+
+async function findHoliday(year: number, month: number, day: number) {
+    const key = calendarPath(year, month, day).slice('/calendar/'.length).replace(/\//g, '-');
+    const holidays = await fetchCambodiaHolidays(year);
+    return { holidays, holiday: holidays.find(h => h.date === key) };
+}
 
 export async function generateStaticParams() {
-    const currentYear = new Date().getFullYear();
-    const targetYears = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1, currentYear + 2];
+    const targetYears = getCalendarYears();
     const paramsList: { slug: string[] }[] = [];
 
     for (const year of targetYears) {
@@ -73,9 +95,11 @@ export async function generateMetadata({
     params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
     const { slug } = await params;
+    const parsed = parseSlug(slug);
     const year = slug[0];
     const month = slug[1];
     const day = slug[2];
+    const canonical = parsed ? calendarPath(parsed.year, parsed.month, parsed.day) : `/calendar/${slug.join('/')}`;
 
     const monthNames = [
         "January", "February", "March", "April", "May", "June",
@@ -90,6 +114,14 @@ export async function generateMetadata({
         const mName = monthNames[mIdx] || month;
         dynamicTitle = `Khmer Lunar Date: ${mName} ${parseInt(day, 10)}, ${year} | ប្រតិទិនចន្ទគតិខ្មែរ`;
         dynamicDesc = `Exact Khmer lunar date details for ${mName} ${day}, ${year}. Check waxing and waning moon phase, Buddhist Era, and Cambodian holidays.`;
+        if (parsed?.day !== undefined) {
+            const { holiday } = await findHoliday(parsed.year, parsed.month!, parsed.day);
+            if (holiday) {
+                const khmerName = KHMER_HOLIDAY_NAMES[holiday.name];
+                dynamicTitle = `${holiday.name}: ${mName} ${parsed.day}, ${year} Khmer Lunar Date${khmerName ? ` | ${khmerName}` : ''}`;
+                dynamicDesc = `${holiday.name}${khmerName ? ` (${khmerName})` : ''} is a Cambodian public holiday on ${mName} ${parsed.day}, ${year}. See the Khmer lunar date, moon phase, and Buddhist Era.`;
+            }
+        }
     } else if (year && month) {
         const mIdx = parseInt(month, 10) - 1;
         const mName = monthNames[mIdx] || month;
@@ -100,10 +132,13 @@ export async function generateMetadata({
     return {
         title: dynamicTitle,
         description: dynamicDesc,
+        alternates: {
+            canonical,
+        },
         openGraph: {
             title: dynamicTitle,
             description: dynamicDesc,
-            url: `https://khmer-datetime.pphat.me/calendar/${slug.join('/')}`,
+            url: canonical,
             images: [
                 {
                     url: "/thumbnail/calendar.webp",
@@ -128,13 +163,14 @@ export default async function CalendarSlugPage({
     params: Promise<{ slug: string[] }>;
 }) {
     const { slug } = await params;
-    if (slug && slug.length >= 3) {
-        const y = parseInt(slug[0], 10);
-        const m = parseInt(slug[1], 10);
-        const d = parseInt(slug[2], 10);
-        if (!isNaN(y) && !isNaN(m) && !isNaN(d) && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
-            return <DateDetailView year={y} month={m} day={d} />;
-        }
+    const parsed = parseSlug(slug);
+    if (parsed?.month !== undefined && parsed.day !== undefined) {
+        // Holidays are resolved at build time so the static HTML already contains them.
+        // Only this date's entry is passed to keep the page payload small. If the build-time
+        // fetch failed (empty list), pass nothing so the client fetches the data itself.
+        const { holidays, holiday } = await findHoliday(parsed.year, parsed.month, parsed.day);
+        const initialHolidays = holidays.length > 0 ? (holiday ? [holiday] : []) : undefined;
+        return <DateDetailView year={parsed.year} month={parsed.month} day={parsed.day} initialHolidays={initialHolidays} />;
     }
     return <CalendarView slug={slug} />;
 }

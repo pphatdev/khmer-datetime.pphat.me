@@ -38,12 +38,15 @@ interface DateDetailViewProps {
     year: number;
     month: number; // 1-12
     day: number;   // 1-31
+    /** Holidays resolved at build time; when given, no client fetch is needed. */
+    initialHolidays?: PublicHoliday[];
 }
 
-export function DateDetailView({ year, month, day }: DateDetailViewProps) {
+export function DateDetailView({ year, month, day, initialHolidays }: DateDetailViewProps) {
     const [locale, setLocale] = useState('km-KH');
     const [copied, setCopied] = useState<'copy' | 'share' | null>(null);
-    const [holidays, setHolidays] = useState<PublicHoliday[]>([]);
+    const [fetchedHolidays, setFetchedHolidays] = useState<PublicHoliday[]>([]);
+    const holidays = initialHolidays ?? fetchedHolidays;
 
     const selectedDate = useMemo(() => new Date(year, month - 1, day), [year, month, day]);
     const dateKey = useMemo(() => formatDateKey(selectedDate), [selectedDate]);
@@ -58,12 +61,13 @@ export function DateDetailView({ year, month, day }: DateDetailViewProps) {
 
     // Fetch holidays for the current year
     useEffect(() => {
+        if (initialHolidays) return;
         let isMounted = true;
         fetchCambodiaHolidays(year).then(data => {
-            if (isMounted) setHolidays(data);
+            if (isMounted) setFetchedHolidays(data);
         }).catch(() => {});
         return () => { isMounted = false; };
-    }, [year]);
+    }, [year, initialHolidays]);
 
     const holiday = useMemo(() => {
         return holidays.find(h => h.date === dateKey);

@@ -25,6 +25,9 @@ export const metadata: Metadata = {
         "lịch nghỉ lễ campuchia",
         "fêtes cambodge"
     ],
+    alternates: {
+        canonical: "/holidays",
+    },
     openGraph: {
         title: "Cambodia Public Holidays 2026 & 2025 | បុណ្យជាតិខ្មែរ",
         description: "Explore official Cambodian public holidays by year and month, with exact Khmer translations and traditional Buddhist lunar alignments.",

@@ -96,6 +96,25 @@ export function formatDateKey(date: Date): string {
 }
 
 /**
+ * Path of the build-time holiday snapshot served by this site (see app/data/holidays/[file]/route.ts)
+ */
+export function holidaysJsonPath(year: number): string {
+    return `/data/holidays/${year}.json`;
+}
+
+async function fetchHolidayList(url: string, init?: RequestInit): Promise<PublicHoliday[] | null> {
+    try {
+        const response = await fetch(url, { headers: { 'Accept': 'application/json' }, ...init });
+        if (!response.ok) return null;
+        const data: unknown = await response.json();
+        return Array.isArray(data) && data.length > 0 ? (data as PublicHoliday[]) : null;
+    } catch (e) {
+        console.warn(`Failed to fetch holidays from ${url}`, e);
+        return null;
+    }
+}
+
+/**
  * Fetch Cambodia public holidays for a specific year
  */
 export async function fetchCambodiaHolidays(year: number): Promise<PublicHoliday[]> {
@@ -103,37 +122,22 @@ export async function fetchCambodiaHolidays(year: number): Promise<PublicHoliday
         return holidaysCache.get(year)!;
     }
 
-    // Try primary API: Nager Holidays v4
-    try {
-        const response = await fetch(`https://nagerholidays.com/api/v4/Holidays/KH/${year}`, {
-            headers: { 'Accept': 'application/json' },
-            cache: 'force-cache'
-        });
-        if (response.ok) {
-            const data: PublicHoliday[] = await response.json();
-            if (Array.isArray(data) && data.length > 0) {
-                holidaysCache.set(year, data);
-                return data;
-            }
-        }
-    } catch (e) {
-        console.warn(`Failed to fetch from nagerholidays.com v4 for ${year}, trying fallback endpoint...`, e);
+    const sources: [string, RequestInit?][] = [
+        [`https://nagerholidays.com/api/v4/Holidays/KH/${year}`, { cache: 'force-cache' }],
+        [`https://date.nager.at/api/v3/PublicHolidays/${year}/KH`],
+    ];
+    // In the browser, prefer the snapshot generated at build time so the site
+    // keeps working when the third-party APIs are slow or down.
+    if (typeof window !== 'undefined') {
+        sources.unshift([holidaysJsonPath(year)]);
     }
 
-    // Try secondary API: date.nager.at v3
-    try {
-        const response = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/KH`, {
-            headers: { 'Accept': 'application/json' }
-        });
-        if (response.ok) {
-            const data: PublicHoliday[] = await response.json();
-            if (Array.isArray(data) && data.length > 0) {
-                holidaysCache.set(year, data);
-                return data;
-            }
+    for (const [url, init] of sources) {
+        const data = await fetchHolidayList(url, init);
+        if (data) {
+            holidaysCache.set(year, data);
+            return data;
         }
-    } catch (e) {
-        console.warn(`Failed to fetch from date.nager.at v3 for ${year}`, e);
     }
 
     // Fallback to static data if 2026

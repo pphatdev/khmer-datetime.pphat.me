@@ -25,6 +25,9 @@ export const metadata: Metadata = {
         "buddhist calendar",
         "khmer calendar 2026"
     ],
+    alternates: {
+        canonical: "/",
+    },
     openGraph: {
         title: "Khmer Calendar & Lunar Date Today | KH DateTime (ប្រតិទិនខ្មែរ)",
         description: "Check what day is today in Cambodia and the Khmer Lunar Calendar. Live Cambodian date, Buddhist Era, public holidays, and date utility.",
