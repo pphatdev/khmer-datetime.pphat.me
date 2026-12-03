@@ -16,6 +16,12 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
+    getHolyDay,
+    khmerLunarPhaseValue,
+    khmerPhaseNameFor,
+    parseKhmerLunarDay,
+} from '@/lib/lunar';
+import {
     formatDateKey,
     PublicHoliday,
     KHMER_HOLIDAY_NAMES,
@@ -23,45 +29,6 @@ import {
 } from '@/lib/holidays';
 
 export type PopupTab = 'lunar' | 'gregorian' | 'holiday';
-
-// Parse a Khmer lunar day string in `ldlN` format (e.g. "១៥កើត", "៨រោច") or Arabic-numeral
-// equivalents ("15កើត"). Returns { dayNum: 1..15, isWaxing } or null when unparseable.
-const KHMER_DIGITS: Record<string, string> = {
-    '០': '0', '១': '1', '២': '2', '៣': '3', '៤': '4',
-    '៥': '5', '៦': '6', '៧': '7', '៨': '8', '៩': '9',
-};
-
-export function parseKhmerLunarDay(dayStr: string): { dayNum: number; isWaxing: boolean } | null {
-    const arabicized = dayStr.split('').map(c => KHMER_DIGITS[c] ?? c).join('');
-    const match = arabicized.match(/\d+/);
-    if (!match) return null;
-    const dayNum = parseInt(match[0], 10);
-    if (!Number.isFinite(dayNum) || dayNum < 1 || dayNum > 15) return null;
-    const isWaxing = dayStr.includes('កើត');
-    if (!isWaxing && !dayStr.includes('រោច')) return null;
-    return { dayNum, isWaxing };
-}
-
-// Discrete phase name from a Khmer lunar day (independent of astronomical illumination).
-export function khmerPhaseNameFor(dayNum: number, isWaxing: boolean): string {
-    if (isWaxing) {
-        if (dayNum >= 15) return 'Full Moon';
-        if (dayNum === 8) return 'First Quarter';
-        if (dayNum < 8) return 'Waxing Crescent';
-        return 'Waxing Gibbous';
-    }
-    if (dayNum >= 14) return 'New Moon';
-    if (dayNum === 8) return 'Last Quarter';
-    if (dayNum < 8) return 'Waning Gibbous';
-    return 'Waning Crescent';
-}
-
-// Map a Khmer lunar day to a normalized phase 0..1 (0=new, 0.5=full, 1=new).
-export function khmerLunarPhaseValue(dayNum: number, isWaxing: boolean): number {
-    // 30-day lunar month split: waxing 1..15 → 1/30..15/30 (=0.5=full)
-    // waning 1..15 → 16/30..30/30 (≈1=new)
-    return isWaxing ? dayNum / 30 : 0.5 + dayNum / 30;
-}
 
 export const MoonPhaseGraphic = memo(function MoonPhaseGraphic({
     phase,
@@ -273,54 +240,12 @@ export const DateDetailPopup = memo(function DateDetailPopup({
         return lunarStrings ? parseKhmerLunarDay(lunarStrings.day) : null;
     }, [lunarStrings]);
 
-    // Strictly check Khmer lunar dates for ថ្ងៃសីល (Buddhist Holy Day):
-    // ១. ពេញបូណ៌មី: ១៥កើត
-    // ២. កន្លះខែកើត: ៨កើត
-    // ៣. កន្លះខែរោច: ៨រោច
-    // ៤. ដាច់ខែ: ១៥រោច ឬ ១៤រោច (ខែខ្វះ)
-    // ១កើត គឺមិនមែនជាថ្ងៃសីលទេ!
-    const isFullMoon = useMemo(() => {
-        if (!lunarStrings) return false;
-        return (
-            lunarStrings.day.includes('១៥កើត') ||
-            (lunarStrings.day === '១៥' && lunarStrings.full.includes('កើត'))
-        );
-    }, [lunarStrings]);
-
-    const isHalfMoonWaxing = useMemo(() => {
-        if (!lunarStrings) return false;
-        return (
-            lunarStrings.day.includes('៨កើត') ||
-            (lunarStrings.day === '៨' && lunarStrings.full.includes('កើត'))
-        );
-    }, [lunarStrings]);
-
-    const isHalfMoonWaning = useMemo(() => {
-        if (!lunarStrings) return false;
-        return (
-            lunarStrings.day.includes('៨រោច') ||
-            (lunarStrings.day === '៨' && lunarStrings.full.includes('រោច'))
-        );
-    }, [lunarStrings]);
-
-    const isNewMoon = useMemo(() => {
-        if (!selectedDate || !lunarStrings) return false;
-        const day = lunarStrings.day;
-        if (day.includes('១៥រោច') || (day === '១៥' && lunarStrings.full.includes('រោច'))) {
-            return true;
-        }
-        if (day.includes('១៤រោច') || (day === '១៤' && lunarStrings.full.includes('រោច'))) {
-            // Check if tomorrow is 1កើត (meaning this is a 29-day month and 14រោច is the last day)
-            try {
-                const nextDay = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate() + 1);
-                const nextFmt = new FormatDateTime(nextDay, 'ldlN', locale).formatDate();
-                return nextFmt.includes('១កើត') || nextFmt.includes('1កើត');
-            } catch {
-                return true;
-            }
-        }
-        return false;
-    }, [selectedDate, lunarStrings, locale]);
+    // Buddhist Holy Day (ថ្ងៃសីល): ៨កើត, ១៥កើត, ៨រោច, and ដាច់ខែ (១៥រោច, or ១៤រោច in a 29-day month).
+    // ១កើត is not a holy day. The rule lives in lib/lunar so every view agrees.
+    const holyDay = useMemo(() => (selectedDate ? getHolyDay(selectedDate) : null), [selectedDate]);
+    const isFullMoon = holyDay === 'full-moon';
+    const isNewMoon = holyDay === 'new-moon';
+    const isBuddhistHolyDay = holyDay !== null;
 
     const phaseName = useMemo(() => {
         if (isFullMoon) return 'Full Moon';
@@ -329,25 +254,15 @@ export const DateDetailPopup = memo(function DateDetailPopup({
         return khmerPhaseNameFor(khmerLunar.dayNum, khmerLunar.isWaxing);
     }, [khmerLunar, isFullMoon, isNewMoon]);
 
-    const isHalfMoon = isHalfMoonWaxing || isHalfMoonWaning;
-
-    // Buddhist Holy Day (ថ្ងៃសីល): ៨កើត, ១៥កើត, ៨រោច, ១៥រោច/១៤រោច (ដាច់ខែ)
-    const isBuddhistHolyDay = useMemo(() => {
-        return isFullMoon || isNewMoon || isHalfMoon;
-    }, [isFullMoon, isNewMoon, isHalfMoon]);
-
     const holyDayLabel = useMemo(() => {
-        if (isFullMoon) return 'ថ្ងៃសីល (១៥កើត ពេញបូណ៌មី)';
-        if (isNewMoon) {
-            if (lunarStrings?.day.includes('១៤') || lunarStrings?.day === '១៤') {
-                return 'ថ្ងៃសីល (១៤រោច ដាច់ខែ)';
-            }
-            return 'ថ្ងៃសីល (១៥រោច ដាច់ខែ)';
+        switch (holyDay) {
+            case 'full-moon': return 'ថ្ងៃសីល (១៥កើត ពេញបូណ៌មី)';
+            case 'new-moon': return khmerLunar?.dayNum === 14 ? 'ថ្ងៃសីល (១៤រោច ដាច់ខែ)' : 'ថ្ងៃសីល (១៥រោច ដាច់ខែ)';
+            case 'waxing-quarter': return 'ថ្ងៃសីល (៨កើត)';
+            case 'waning-quarter': return 'ថ្ងៃសីល (៨រោច)';
+            default: return 'ថ្ងៃសីល (Buddhist Holy Day)';
         }
-        if (isHalfMoonWaxing) return 'ថ្ងៃសីល (៨កើត)';
-        if (isHalfMoonWaning) return 'ថ្ងៃសីល (៨រោច)';
-        return 'ថ្ងៃសីល (Buddhist Holy Day)';
-    }, [isFullMoon, isNewMoon, isHalfMoonWaxing, isHalfMoonWaning, lunarStrings]);
+    }, [holyDay, khmerLunar]);
 
     // Moon graphic phase, driven by the Khmer lunar day (never by the astronomical calc).
     // Snap exactly to 0 / 0.5 for detected new / full moons so the 14 រោច short-month case

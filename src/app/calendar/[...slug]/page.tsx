@@ -3,22 +3,7 @@ import { CalendarView } from '@/components/calendar-view';
 import { DateDetailView } from '@/components/date-detail-view';
 import { fetchCambodiaHolidays, KHMER_HOLIDAY_NAMES } from '@/lib/holidays';
 import { calendarPath, getCalendarYears } from '@/lib/site';
-
-/**
- * Parses /calendar/YYYY[/MM[/DD]] slugs. Returns null for anything that is not a valid date.
- */
-function parseSlug(slug: string[]): { year: number; month?: number; day?: number } | null {
-    const [y, m, d] = slug.map(part => Number(part));
-    if (!Number.isInteger(y)) return null;
-    if (slug.length === 1) return { year: y };
-    if (!Number.isInteger(m) || m < 1 || m > 12) return null;
-    if (slug.length === 2) return { year: y, month: m };
-    const daysInMonth = new Date(y, m, 0).getDate();
-    if (slug.length === 3 && Number.isInteger(d) && d >= 1 && d <= daysInMonth) {
-        return { year: y, month: m, day: d };
-    }
-    return null;
-}
+import { parseCalendarSlug } from '@/lib/calendar-url';
 
 async function findHoliday(year: number, month: number, day: number) {
     const key = calendarPath(year, month, day).slice('/calendar/'.length).replace(/\//g, '-');
@@ -95,7 +80,7 @@ export async function generateMetadata({
     params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const parsed = parseSlug(slug);
+    const parsed = parseCalendarSlug(slug);
     const year = slug[0];
     const month = slug[1];
     const day = slug[2];
@@ -163,7 +148,7 @@ export default async function CalendarSlugPage({
     params: Promise<{ slug: string[] }>;
 }) {
     const { slug } = await params;
-    const parsed = parseSlug(slug);
+    const parsed = parseCalendarSlug(slug);
     if (parsed?.month !== undefined && parsed.day !== undefined) {
         // Holidays are resolved at build time so the static HTML already contains them.
         // Only this date's entry is passed to keep the page payload small. If the build-time
