@@ -16,7 +16,7 @@ const poppins = Poppins({
 
 /** Browser UI (mobile address bar, PWA title bar) matches the night background */
 export const viewport: Viewport = {
-    themeColor: "#010d1c",
+    themeColor: "#0c0816",
     colorScheme: "dark",
 };
 

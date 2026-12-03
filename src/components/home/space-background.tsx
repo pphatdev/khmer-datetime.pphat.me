@@ -213,19 +213,22 @@ export function SpaceBackground() {
 
     return (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-night">
-            {/* Deep space: ocean blue near the top, fading to near-black navy further down */}
-            <Layer speed={0.05} className="h-[300vh] bg-linear-to-b from-[oklch(0.25_0.06_243)] via-[oklch(0.16_0.045_248)] to-[oklch(0.115_0.03_252)]" />
+            {/* Deep space: violet near the top, fading to near-black indigo further down */}
+            <Layer speed={0.05} className="h-[300vh] bg-linear-to-b from-[oklch(0.23_0.085_290)] via-[oklch(0.155_0.05_293)] to-[oklch(0.12_0.03_296)]" />
 
             {/* Milky Way bands */}
             <Layer speed={0.08} className="h-[300vh]">
-                <div className="absolute left-1/2 top-[18vh] h-[45vh] w-[170%] -translate-x-1/2 -rotate-28 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(158,205,220,0.11),rgba(91,147,174,0.05)_45%,transparent_70%)] blur-2xl" />
-                <div className="absolute left-1/2 top-[150vh] h-[40vh] w-[170%] -translate-x-1/2 rotate-22 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(158,205,220,0.07),transparent_70%)] blur-2xl" />
+                <div className="absolute left-1/2 top-[18vh] h-[45vh] w-[170%] -translate-x-1/2 -rotate-28 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(199,185,250,0.11),rgba(76,34,166,0.07)_45%,transparent_70%)] blur-2xl" />
+                <div className="absolute left-1/2 top-[150vh] h-[40vh] w-[170%] -translate-x-1/2 rotate-22 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(160,199,249,0.07),transparent_70%)] blur-2xl" />
             </Layer>
 
             {/* Nebulae drifting past */}
             <Layer speed={0.18} className="h-[400vh]">
                 <div className="absolute -top-40 -left-32 h-130 w-130 rounded-full bg-teal-800/45 blur-[120px]" />
                 <div className="absolute top-[5vh] right-[-8%] h-120 w-120 rounded-full bg-teal-400/14 blur-[120px]" />
+                {/* Warm nebula core: rose glow around a gold heart */}
+                <div className="absolute top-[40vh] left-[28%] h-110 w-110 rounded-full bg-rose-600/14 blur-[130px]" />
+                <div className="absolute top-[52vh] left-[38%] h-60 w-60 rounded-full bg-amber-400/10 blur-[90px]" />
                 <div className="absolute top-[95vh] left-[-12%] h-140 w-140 rounded-full bg-sky-600/15 blur-[140px]" />
                 <div className="absolute top-[150vh] right-[-10%] h-150 w-150 rounded-full bg-teal-700/25 blur-[150px]" />
                 <div className="absolute top-[230vh] left-[20%] h-130 w-130 rounded-full bg-teal-600/15 blur-[140px]" />
@@ -238,7 +241,7 @@ export function SpaceBackground() {
                     <RingedPlanet />
                 </div>
                 {/* Distant spiral galaxy */}
-                <div className="absolute top-[210vh] left-[4%] h-40 w-72 -rotate-25 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.55)_0%,rgba(205,216,224,0.25)_18%,rgba(91,147,174,0.1)_45%,transparent_70%)] blur-[2px]" />
+                <div className="absolute top-[210vh] left-[4%] h-40 w-72 -rotate-25 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.55)_0%,rgba(236,220,250,0.25)_18%,rgba(124,79,217,0.12)_45%,transparent_70%)] blur-[2px]" />
                 {/* Small red planet */}
                 <div className="absolute top-[300vh] right-[14%] size-14 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fecaca_0%,#dc2626_50%,#450a0a_100%)] shadow-[inset_-8px_-6px_16px_rgba(0,0,0,0.6),0_0_30px_rgba(248,113,113,0.2)] opacity-80" />
             </Layer>
@@ -246,7 +249,7 @@ export function SpaceBackground() {
             <Starfield />
 
             {/* Vignette keeps text readable at the edges */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(1,8,18,0.6)_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(8,5,16,0.6)_100%)]" />
         </div>
     );
 }

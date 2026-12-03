@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#010d1c",
-  "background_color": "#010d1c",
+  "theme_color": "#0c0816",
+  "background_color": "#0c0816",
   "lang": "km",
   "categories": [
     "utilities",

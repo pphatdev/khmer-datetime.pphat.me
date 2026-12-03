@@ -5,7 +5,8 @@ import { Home, Menu, X, HelpCircle, BookOpen, Sliders, Calendar, ExternalLink, S
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function Header() {
+/** `wide` aligns the bar with full-width layouts such as the calendar. */
+export default function Header({ wide = false }: { wide?: boolean } = {}) {
     const pathname = usePathname();
     const isCalendar = pathname === "/calendar";
     const isHolidays = pathname === "/holidays";
@@ -41,7 +42,7 @@ export default function Header() {
 
     return (
         <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4 flex justify-between pointer-events-none">
-            <div className="w-full max-w-6xl mx-auto flex justify-end ">
+            <div className={`w-full mx-auto flex justify-end ${wide ? 'max-w-400 sm:px-1 lg:px-3' : 'max-w-6xl'}`}>
 
                 {/* Main Floating Bar */}
                 <nav className="pointer-events-auto w-fit rounded-2xl sm:rounded-full border border-white/10 bg-neutral-950/70 backdrop-blur-xl p-3 sm:p-1.5 flex items-center justify-between shadow-xl shadow-black/40 transition-all duration-300">

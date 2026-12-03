@@ -2,7 +2,8 @@ import { Suspense } from 'react';
 import { LunarCalendarWidget } from "@/components/lunar-calendar-widget";
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
-import { Calendar, MoonStar, Info, Sparkles, BookOpen, Globe } from 'lucide-react';
+import { SpaceBackground } from '@/components/home/space-background';
+import { Calendar, MoonStar, Info, BookOpen, Globe } from 'lucide-react';
 
 export const calendarJsonLd = {
     "@context": "https://schema.org",
@@ -46,45 +47,25 @@ export const calendarJsonLd = {
 
 export function CalendarView({ slug }: { slug?: string[] }) {
     return (
-        <div className="min-h-screen font-sans w-full selection:bg-teal-500/30 relative flex flex-col items-center overflow-x-hidden">
+        <div className="min-h-screen font-sans w-full relative flex flex-col items-center overflow-x-hidden">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(calendarJsonLd) }}
             />
 
-            {/* Background Elements */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <svg className="absolute inset-0 h-full w-full stroke-white/5 mask-[radial-gradient(100%_100%_at_top_center,white,transparent)]">
-                    <defs>
-                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" x="-1" y="-1">
-                            <path d="M.5 40V.5H40" fill="none" strokeDasharray="4 4" />
-                        </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" strokeWidth="0" fill="url(#grid)" />
-                </svg>
+            {/* Same fixed, scroll-driven space scene as the home page */}
+            <SpaceBackground />
 
-                {/* Main Ambient Lights */}
-                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-30 blur-[120px] bg-linear-to-r from-teal-500 via-sky-500 to-teal-800 rounded-full mix-blend-screen" />
-            </div>
+            <Header wide />
 
-            <Header />
-
-            <main className="relative z-10 flex flex-col items-center pt-20 sm:pt-32 pb-16 sm:pb-24 px-2 sm:px-6 w-full max-w-6xl mx-auto flex-1 gap-12 sm:gap-16">
-                <section className="w-full">
-                    <div className="text-center mb-6 sm:mb-10 px-2">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-500/30 bg-teal-500/10 text-teal-300 text-xs font-medium mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Khmer Lunar Calendar 2026 • ប្រតិទិនចន្ទគតិខ្មែរ</span>
-                        </div>
-                        <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2 sm:mb-3 text-white">
-                            Khmer Lunar Calendar
-                        </h1>
-                        <p className="text-xs sm:text-sm md:text-base text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                            Accurate traditional Khmer astronomical calendar (គម្ពីរព្រះសុរិយាត្រ) featuring waxing and waning moon phases (កើត/រោច), Buddhist Holy Days (ថ្ងៃសីល), Buddhist Era years, and Cambodian public holidays.
-                        </p>
-                    </div>
+            <main className="relative z-10 flex flex-col items-center w-full max-w-400 mx-auto flex-1 px-2 sm:px-4 lg:px-6 gap-12 sm:gap-16 pb-16 sm:pb-24">
+                {/* Full-screen calendar: no hero, the calendar is the page. The heading stays for screen readers and search. */}
+                <section aria-labelledby="calendar-heading" className="w-full pt-18 sm:pt-20 lg:h-svh lg:min-h-170 lg:pb-4 flex flex-col">
+                    <h1 id="calendar-heading" className="sr-only">
+                        Khmer Lunar Calendar (ប្រតិទិនចន្ទគតិខ្មែរ) with moon phases, Buddhist holy days, the 12 animal years and Cambodian public holidays
+                    </h1>
                     <Suspense fallback={
-                        <div className="w-full h-150 rounded-3xl bg-white/5 animate-pulse border border-white/10 flex items-center justify-center">
+                        <div className="w-full flex-1 min-h-150 rounded-3xl bg-white/5 animate-pulse border border-white/10 flex items-center justify-center">
                             <span className="text-sm font-medium text-neutral-400">Loading Calendar...</span>
                         </div>
                     }>
@@ -93,7 +74,7 @@ export function CalendarView({ slug }: { slug?: string[] }) {
                 </section>
 
                 {/* SEO Informational & Keyword Guide Section */}
-                <section className="w-full bg-neutral-900/40 rounded-3xl border border-white/10 p-6 sm:p-10 backdrop-blur-xl">
+                <section className="w-full bg-neutral-950/55 rounded-3xl border border-white/10 p-6 sm:p-10 backdrop-blur-xl">
                     <div className="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
                         <div className="p-2.5 bg-teal-500/10 text-teal-400 rounded-2xl border border-teal-500/20">
                             <BookOpen className="w-5 h-5" />
@@ -103,7 +84,7 @@ export function CalendarView({ slug }: { slug?: string[] }) {
                                 Khmer Calendar Guide & Reference (មគ្គុទ្ទេសក៍ប្រតិទិនខ្មែរ)
                             </h2>
                             <p className="text-xs sm:text-sm text-neutral-400">
-                                Understanding traditional Khmer lunar calculations, Buddhist Era, and holy days.
+                                Accurate traditional Khmer astronomical calendar (គម្ពីរព្រះសុរិយាត្រ) featuring waxing and waning moon phases (កើត/រោច), Buddhist Holy Days (ថ្ងៃសីល), Buddhist Era years, and Cambodian public holidays.
                             </p>
                         </div>
                     </div>
@@ -158,7 +139,9 @@ export function CalendarView({ slug }: { slug?: string[] }) {
             </main>
 
             {/* Footer */}
-            <Footer />
+            <div className="relative z-10 w-full">
+                <Footer />
+            </div>
         </div>
     );
 }
