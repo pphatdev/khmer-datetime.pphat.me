@@ -106,7 +106,7 @@ export function Moon3D({ phase, size = 180, label }: Moon3DProps) {
                 aria-hidden="true"
                 className="absolute inset-0 rounded-full blur-3xl"
                 style={{
-                    background: `radial-gradient(circle, rgba(253, 230, 138, ${glow}) 0%, rgba(98, 191, 224, 0.12) 45%, rgba(98, 191, 224, 0) 68%)`,
+                    background: `radial-gradient(circle, rgba(253, 230, 138, ${glow}) 0%, rgba(173, 152, 254, 0.12) 45%, rgba(173, 152, 254, 0) 68%)`,
                 }}
             />
             {/* Contact shadow that sells the floating sphere */}
@@ -136,7 +136,7 @@ export function Moon3D({ phase, size = 180, label }: Moon3DProps) {
                         style={{ transformStyle: 'preserve-3d' }}
                     >
                         <div className="animate-orbit absolute inset-0 rounded-full border border-teal-300/30">
-                            <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rounded-full bg-teal-300 shadow-[0_0_12px_3px_rgba(98, 191, 224,0.7)]" />
+                            <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rounded-full bg-teal-300 shadow-[0_0_12px_3px_rgba(173, 152, 254,0.7)]" />
                         </div>
                     </div>
                 </div>

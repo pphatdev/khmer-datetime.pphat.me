@@ -41,7 +41,7 @@ const TINTS: [number, number, number][] = [
     [255, 255, 255],
     [202, 222, 255], // blue-white
     [255, 236, 210], // warm
-    [175, 215, 232], // pale cyan hint, matching the brand
+    [215, 200, 250], // lavender hint, matching the brand
 ];
 
 /**

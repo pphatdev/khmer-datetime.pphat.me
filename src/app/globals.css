@@ -19,44 +19,59 @@
 
 
 /*
- * Color system: "deep ocean space" (dark only), built from five reference colors:
- *   #06233B deep navy   -> teal-950 (and the tone of neutral-900 / night)
- *   #04476A ocean blue  -> teal-800
- *   #5B93AE steel blue  -> teal-600
- *   #9ECDDC pale cyan   -> teal-300 (slightly brighter so highlighted text glows)
- *   #CDD8E0 mist grey   -> neutral-300
- * - neutral: steel-blue greys. neutral-500 is 6:1 on night and 5.4:1 on cards (WCAG AA).
- * - night:   near-black navy page background, darker than every neutral
- * - teal:    the brand scale, redefined as ocean/cyan blues; 400 is the cyan rim-glow highlight.
- *            Components keep their teal-* class names.
- * - amber:   lunar and Buddhist holy day accents (moonlight)
- * - rose:    public holidays
+ * Color system: "nebula" (dark only), built from six reference colors:
+ *   #0F0C18 near-black  -> night (page background)
+ *   #150B2E deep indigo -> neutral-950
+ *   #4C22A6 violet      -> teal-700 (brand)
+ *   #A383AE lavender    -> the tone of neutral-500 (secondary text)
+ *   #2D5A98 royal blue  -> sky-700
+ *   #6D1A1E maroon      -> rose-900
+ * The nebula's warm gold core is the existing amber (moonlight, holy days).
+ * - neutral: violet-tinted greys. neutral-500 is 6.2:1 on night and 5.7:1 on cards (WCAG AA).
+ * - teal:    the brand scale, redefined as violet/lavender. Components keep their teal-* names;
+ *            400 is the glowing lavender-violet highlight.
+ * - sky:     royal blues, paired with violet in gradients
+ * Light tints have reduced chroma so every step stays inside the sRGB gamut.
  */
 @theme {
-    --color-neutral-50: oklch(0.985 0.004 240);
-    --color-neutral-100: oklch(0.96 0.008 240);
-    --color-neutral-200: oklch(0.925 0.012 239);
-    --color-neutral-300: oklch(0.876 0.016 239.1);
-    --color-neutral-400: oklch(0.76 0.024 238);
-    --color-neutral-500: oklch(0.645 0.03 238);
-    --color-neutral-600: oklch(0.51 0.036 240);
-    --color-neutral-700: oklch(0.4 0.042 243);
-    --color-neutral-800: oklch(0.31 0.048 245);
-    --color-neutral-900: oklch(0.25 0.045 248);
-    --color-neutral-950: oklch(0.2 0.042 249);
-    --color-night: oklch(0.155 0.04 250);
+    --color-neutral-50: oklch(0.985 0.005 300);
+    --color-neutral-100: oklch(0.96 0.01 300);
+    --color-neutral-200: oklch(0.925 0.016 302);
+    --color-neutral-300: oklch(0.87 0.026 305);
+    --color-neutral-400: oklch(0.77 0.04 310);
+    --color-neutral-500: oklch(0.66 0.055 315);
+    --color-neutral-600: oklch(0.52 0.058 305);
+    --color-neutral-700: oklch(0.41 0.062 298);
+    --color-neutral-800: oklch(0.31 0.066 294);
+    --color-neutral-900: oklch(0.24 0.068 292);
+    --color-neutral-950: oklch(0.188 0.067 291.9);
+    --color-night: oklch(0.15 0.03 295);
 
-    --color-teal-50: oklch(0.97 0.018 215);
-    --color-teal-100: oklch(0.935 0.035 217);
-    --color-teal-200: oklch(0.88 0.06 218);
-    --color-teal-300: oklch(0.82 0.08 220);
-    --color-teal-400: oklch(0.76 0.1 224);
-    --color-teal-500: oklch(0.68 0.095 228);
-    --color-teal-600: oklch(0.635 0.072 230.2);
-    --color-teal-700: oklch(0.5 0.08 236);
-    --color-teal-800: oklch(0.379 0.084 239.7);
-    --color-teal-900: oklch(0.31 0.07 244);
-    --color-teal-950: oklch(0.249 0.057 247.5);
+    --color-teal-50: oklch(0.97 0.014 300);
+    --color-teal-100: oklch(0.935 0.032 298);
+    --color-teal-200: oklch(0.88 0.062 296);
+    --color-teal-300: oklch(0.82 0.092 294);
+    --color-teal-400: oklch(0.74 0.145 292);
+    --color-teal-500: oklch(0.64 0.18 290);
+    --color-teal-600: oklch(0.54 0.2 289);
+    --color-teal-700: oklch(0.401 0.192 289);
+    --color-teal-800: oklch(0.34 0.16 289);
+    --color-teal-900: oklch(0.28 0.12 290);
+    --color-teal-950: oklch(0.22 0.08 291);
+
+    --color-sky-50: oklch(0.97 0.015 250);
+    --color-sky-100: oklch(0.94 0.028 252);
+    --color-sky-200: oklch(0.89 0.052 253);
+    --color-sky-300: oklch(0.82 0.082 254);
+    --color-sky-400: oklch(0.72 0.135 255);
+    --color-sky-500: oklch(0.62 0.145 256);
+    --color-sky-600: oklch(0.54 0.13 257);
+    --color-sky-700: oklch(0.468 0.113 257);
+    --color-sky-800: oklch(0.4 0.095 258);
+    --color-sky-900: oklch(0.34 0.075 260);
+    --color-sky-950: oklch(0.25 0.055 262);
+
+    --color-rose-900: oklch(0.359 0.116 22.8);
 }
 
 @theme inline {
@@ -106,38 +121,38 @@
 :root {
     /* Dark is the only theme. <html> always carries the "dark" class. Values mirror the palette above. */
     --radius: 0.625rem;
-    --background: oklch(0.155 0.04 250);
-    --foreground: oklch(0.985 0.004 240);
-    --card: oklch(0.25 0.045 248);
-    --card-foreground: oklch(0.985 0.004 240);
-    --popover: oklch(0.25 0.045 248);
-    --popover-foreground: oklch(0.985 0.004 240);
-    --primary: oklch(0.76 0.1 224);
-    --primary-foreground: oklch(0.2 0.042 249);
-    --secondary: oklch(0.31 0.048 245);
-    --secondary-foreground: oklch(0.985 0.004 240);
-    --muted: oklch(0.31 0.048 245);
-    --muted-foreground: oklch(0.76 0.024 238);
-    --accent: oklch(0.379 0.084 239.7);
-    --accent-foreground: oklch(0.88 0.06 218);
+    --background: oklch(0.15 0.03 295);
+    --foreground: oklch(0.985 0.005 300);
+    --card: oklch(0.24 0.068 292);
+    --card-foreground: oklch(0.985 0.005 300);
+    --popover: oklch(0.24 0.068 292);
+    --popover-foreground: oklch(0.985 0.005 300);
+    --primary: oklch(0.74 0.145 292);
+    --primary-foreground: oklch(0.188 0.067 291.9);
+    --secondary: oklch(0.31 0.066 294);
+    --secondary-foreground: oklch(0.985 0.005 300);
+    --muted: oklch(0.31 0.066 294);
+    --muted-foreground: oklch(0.77 0.04 310);
+    --accent: oklch(0.34 0.16 289);
+    --accent-foreground: oklch(0.88 0.062 296);
     --destructive: oklch(0.712 0.194 13.4);
-    --border: oklch(0.876 0.016 239.1 / 10%);
-    --input: oklch(0.876 0.016 239.1 / 15%);
-    --ring: oklch(0.68 0.095 228);
-    /* Charts: cyan glow, steel blue, pale cyan, moonlight amber, rose */
-    --chart-1: oklch(0.76 0.1 224);
-    --chart-2: oklch(0.635 0.072 230.2);
-    --chart-3: oklch(0.88 0.06 218);
+    --border: oklch(0.87 0.026 305 / 10%);
+    --input: oklch(0.87 0.026 305 / 15%);
+    --ring: oklch(0.64 0.18 290);
+    /* Charts: violet, royal blue, lavender, nebula gold, rose */
+    --chart-1: oklch(0.74 0.145 292);
+    --chart-2: oklch(0.72 0.135 255);
+    --chart-3: oklch(0.66 0.055 315);
     --chart-4: oklch(0.828 0.189 84.4);
     --chart-5: oklch(0.712 0.194 13.4);
-    --sidebar: oklch(0.2 0.042 249);
-    --sidebar-foreground: oklch(0.985 0.004 240);
-    --sidebar-primary: oklch(0.76 0.1 224);
-    --sidebar-primary-foreground: oklch(0.2 0.042 249);
-    --sidebar-accent: oklch(0.31 0.048 245);
-    --sidebar-accent-foreground: oklch(0.985 0.004 240);
-    --sidebar-border: oklch(0.876 0.016 239.1 / 10%);
-    --sidebar-ring: oklch(0.68 0.095 228);
+    --sidebar: oklch(0.188 0.067 291.9);
+    --sidebar-foreground: oklch(0.985 0.005 300);
+    --sidebar-primary: oklch(0.74 0.145 292);
+    --sidebar-primary-foreground: oklch(0.188 0.067 291.9);
+    --sidebar-accent: oklch(0.31 0.066 294);
+    --sidebar-accent-foreground: oklch(0.985 0.005 300);
+    --sidebar-border: oklch(0.87 0.026 305 / 10%);
+    --sidebar-ring: oklch(0.64 0.18 290);
 }
 
 
@@ -159,7 +174,7 @@
     }
 
     ::selection {
-        background-color: oklch(0.76 0.1 224 / 30%);
+        background-color: oklch(0.74 0.145 292 / 30%);
         color: var(--color-white);
     }
 
@@ -262,5 +277,139 @@
 @media (prefers-reduced-motion: no-preference) {
     .animate-scroll-cue {
         animation: scroll-cue 2s ease-in-out infinite;
+    }
+}
+
+/*
+ * Liquid glass: a clear lens over whatever is behind it. Most of the look comes from light,
+ * not fill: the center stays nearly transparent, the edges catch light (a thin specular line
+ * on top, a soft inner rim all round), and a highlight follows the pointer.
+ *   --glass-tint  "R G B" channels of the tint color
+ *   --glass-alpha tint strength (0..1), kept low so the backdrop shows through
+ *   --glass-glow  extra outer box-shadow, e.g. for "today"
+ *   --mx, --my    pointer position inside the element (set from JS; defaults to top-left)
+ * Its parent must not use backdrop-filter, or the blur only sees the parent's own background.
+ */
+.liquid-glass {
+    --glass-tint: 218 208 253;
+    --glass-alpha: 0.04;
+    --glass-glow: 0 0 0 0 transparent;
+    position: relative;
+    isolation: isolate;
+    background:
+        /* light pooling along the top edge */
+        linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0) 38%),
+        /* the tint, slightly denser toward the bottom like thicker glass */
+        linear-gradient(180deg, rgb(var(--glass-tint) / calc(var(--glass-alpha) * 0.6)), rgb(var(--glass-tint) / calc(var(--glass-alpha) * 1.6)));
+    -webkit-backdrop-filter: blur(10px) saturate(190%) brightness(1.12) contrast(1.05);
+    backdrop-filter: blur(10px) saturate(190%) brightness(1.12) contrast(1.05);
+    box-shadow:
+        /* specular line where light hits the top edge */
+        inset 0 1px 0.5px 0 rgb(255 255 255 / 0.38),
+        /* soft inner rim: thick glass bends light at its edges */
+        inset 0 0 0 1px rgb(255 255 255 / 0.06),
+        inset 0 0 14px 0 rgb(255 255 255 / 0.05),
+        /* a little of the tint caught in the bottom edge */
+        inset 0 -8px 16px -12px rgb(var(--glass-tint) / 0.35),
+        /* lift off the background */
+        0 10px 24px -14px rgb(0 0 0 / 0.7),
+        var(--glass-glow);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* Hairline rim, bright at the top-left where the light comes from, fading to nothing */
+.liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(150deg,
+        rgb(255 255 255 / 0.42),
+        rgb(255 255 255 / 0.1) 22%,
+        rgb(255 255 255 / 0) 50%,
+        rgb(var(--glass-tint) / 0.16) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Highlight that follows the pointer, like light moving across curved glass */
+.liquid-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(140px circle at var(--mx, 20%) var(--my, 0%), rgb(255 255 255 / 0.16), rgb(var(--glass-tint) / 0.08) 40%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.liquid-glass-interactive:hover {
+    --glass-alpha: 0.09;
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0.5px 0 rgb(255 255 255 / 0.5),
+        inset 0 0 0 1px rgb(255 255 255 / 0.1),
+        inset 0 0 18px 0 rgb(255 255 255 / 0.08),
+        inset 0 -8px 16px -12px rgb(var(--glass-tint) / 0.5),
+        0 16px 30px -14px rgb(0 0 0 / 0.75),
+        0 0 24px -8px rgb(var(--glass-tint) / 0.45),
+        var(--glass-glow);
+}
+
+.liquid-glass-interactive:hover::after {
+    opacity: 1;
+}
+
+/* A quiet strip variant for headers: lighter fill, no lift */
+.liquid-glass-quiet {
+    --glass-alpha: 0.02;
+    box-shadow:
+        inset 0 1px 0.5px 0 rgb(255 255 255 / 0.22),
+        inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+/*
+ * Slowly drifting color behind glass, so the lenses have something to bend: violet and
+ * royal blue clouds around a rose and gold core, like the nebula in the palette reference.
+ */
+@keyframes nebula-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
+
+.nebula-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nebula-blob {
+        animation: nebula-drift 26s ease-in-out infinite;
+    }
+
+    .nebula-blob:nth-child(2n) {
+        animation-duration: 34s;
+        animation-direction: reverse;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .liquid-glass-interactive:hover {
+        transform: none;
+    }
+}
+
+/* Visitors who ask for less transparency get solid tiles */
+@media (prefers-reduced-transparency: reduce) {
+    .liquid-glass {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--color-neutral-900);
     }
 }
