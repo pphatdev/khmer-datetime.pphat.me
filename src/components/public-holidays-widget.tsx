@@ -50,6 +50,8 @@ function PublicHolidaysSkeleton() {
     );
 }
 
+const NO_HOLIDAYS: PublicHoliday[] = [];
+
 export function PublicHolidaysWidget() {
     const router = useRouter();
     const pathname = usePathname();
@@ -70,8 +72,10 @@ export function PublicHolidaysWidget() {
 
     const [searchQuery, setSearchQuery] = useState('');
     const [locale, setLocale] = useState(() => searchParams.get('locale') || 'km-KH');
-    const [holidays, setHolidays] = useState<PublicHoliday[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
+    // Holidays of the last year that finished loading; loading is derived from the year mismatch.
+    const [loaded, setLoaded] = useState<{ year: number; holidays: PublicHoliday[] } | null>(null);
+    const holidays = loaded?.holidays ?? NO_HOLIDAYS;
+    const isLoading = loaded?.year !== selectedYear;
     const [isPending, startTransition] = useTransition();
 
     // Fast non-blocking URL search params helper
@@ -104,17 +108,16 @@ export function PublicHolidaysWidget() {
     // Fetch public holidays dynamically for the selected year
     useEffect(() => {
         let isMounted = true;
-        setIsLoading(true);
         fetchCambodiaHolidays(selectedYear)
             .then(data => {
                 if (isMounted) {
-                    setHolidays(data);
-                    setIsLoading(false);
+                    setLoaded({ year: selectedYear, holidays: data });
                 }
             })
             .catch(() => {
                 if (isMounted) {
-                    setIsLoading(false);
+                    // Keep showing the previous list, but stop the loading state.
+                    setLoaded(prev => ({ year: selectedYear, holidays: prev?.holidays ?? [] }));
                 }
             });
 
@@ -169,7 +172,7 @@ export function PublicHolidaysWidget() {
     const filteredHolidays = useMemo(() => {
         const query = searchQuery.toLowerCase().trim();
         return holidays.filter(h => {
-            const [y, m] = h.date.split('-').map(Number);
+            const m = Number(h.date.split('-')[1]);
             if (selectedMonth !== 'all' && m !== Number(selectedMonth)) {
                 return false;
             }

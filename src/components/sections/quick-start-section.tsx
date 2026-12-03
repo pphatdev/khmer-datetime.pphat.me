@@ -17,10 +17,10 @@ export function QuickStartSection() {
                     <h3 className="text-lg font-bold text-neutral-900 dark:text-white">1. Basic Formatting</h3>
                     <p className="text-sm text-neutral-600 dark:text-neutral-400">Format any standard JavaScript Date object into localized strings using familiar tokens.</p>
                     <CodeSnippet code={`import { FormatDateTime } from '@pphatdev/format-datetime';\n\nconst date = new Date();\nconst formatted = FormatDateTime.format(date, 'DD MMMM YYYY', 'km');\n// Result: "០១ មករា ២០២៤"`}>
-                        <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">'@pphatdev/format-datetime'</code>;<br /><br />
+                        <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">{"'@pphatdev/format-datetime'"}</code>;<br /><br />
                         <code className="text-[#ff7b72]">const</code> date = <code className="text-[#ff7b72]">new</code> <code className="text-[#d2a8ff]">Date</code>();<br />
-                        <code className="text-[#ff7b72]">const</code> formatted = <code className="text-[#79c0ff]">FormatDateTime</code>.<code className="text-[#d2a8ff]">format</code>(date, <code className="text-[#a5d6ff]">'DD MMMM YYYY'</code>, <code className="text-[#a5d6ff]">'km'</code>);<br />
-                        <code className="text-[#8b949e]">// Result: &quot;<span className="font-kantumruy">០១ មករា ២០២៤</span>&quot;</code>
+                        <code className="text-[#ff7b72]">const</code> formatted = <code className="text-[#79c0ff]">FormatDateTime</code>.<code className="text-[#d2a8ff]">format</code>(date, <code className="text-[#a5d6ff]">{"'DD MMMM YYYY'"}</code>, <code className="text-[#a5d6ff]">{"'km'"}</code>);<br />
+                        <code className="text-[#8b949e]">{'// Result: '}&quot;<span className="font-kantumruy">០១ មករា ២០២៤</span>&quot;</code>
                     </CodeSnippet>
                 </div>
 
@@ -29,10 +29,10 @@ export function QuickStartSection() {
                     <h3 className="text-lg font-bold text-neutral-900 dark:text-white">2. Lunar Date Conversion</h3>
                     <p className="text-sm text-neutral-600 dark:text-neutral-400">Instantly convert Gregorian dates into the traditional Khmer Lunar calendar system.</p>
                     <CodeSnippet code={`import { FormatDateTime } from '@pphatdev/format-datetime';\n\nconst date = new Date();\nconst lunar = FormatDateTime.getLunarDate(date);\n// Result: "ថ្ងៃចន្ទ ទី១ ខែមករា ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨"`}>
-                        <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">'@pphatdev/format-datetime'</code>;<br /><br />
+                        <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">{"'@pphatdev/format-datetime'"}</code>;<br /><br />
                         <code className="text-[#ff7b72]">const</code> date = <code className="text-[#ff7b72]">new</code> <code className="text-[#d2a8ff]">Date</code>();<br />
                         <code className="text-[#ff7b72]">const</code> lunar = <code className="text-[#79c0ff]">FormatDateTime</code>.<code className="text-[#d2a8ff]">getLunarDate</code>(date);<br />
-                        <code className="text-[#8b949e]">// Result: &quot;<span className="font-kantumruy">ថ្ងៃចន្ទ ទី១ ខែមករា ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨</span>&quot;</code>
+                        <code className="text-[#8b949e]">{'// Result: '}&quot;<span className="font-kantumruy">ថ្ងៃចន្ទ ទី១ ខែមករា ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨</span>&quot;</code>
                     </CodeSnippet>
                 </div>
 
@@ -43,17 +43,17 @@ export function QuickStartSection() {
                         <p className="text-sm text-neutral-600 dark:text-neutral-400">Calculate the exact time and date of the Khmer New Year (Moha Sangkran) for any given year.</p>
                     </div>
                     <div className="md:w-2/3">
-                        <CodeSnippet code={`import { FormatDateTime } from '@pphatdev/format-datetime';\n\nconst kny = FormatDateTime.getKhmerNewYear(2024);\nconsole.log(kny);\n/* \nResult: {\n  date: "2024-04-13T15:17:00.000Z",\n  lunarDate: "ថ្ងៃសៅរ៍ ទី៥ ខែចេត្រ ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨",\n  angel: "មហោធរៈទេវី"\n}\n*/`}>
-                            <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">'@pphatdev/format-datetime'</code>;<br /><br />
+                        <CodeSnippet code={`import { FormatDateTime } from '@pphatdev/format-datetime';\n\nconst kny = FormatDateTime.getKhmerNewYear(2024);\nconsole.log(kny);\n/* \nResult: {\n  date: &quot;2024-04-13T15:17:00.000Z&quot;,\n  lunarDate: "ថ្ងៃសៅរ៍ ទី៥ ខែចេត្រ ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨",\n  angel: "មហោធរៈទេវី"\n}\n*/`}>
+                            <code className="text-[#ff7b72]">import</code> {'{ '}FormatDateTime{' }'} <code className="text-[#ff7b72]">from</code> <code className="text-[#a5d6ff]">{"'@pphatdev/format-datetime'"}</code>;<br /><br />
                             <code className="text-[#ff7b72]">const</code> kny = <code className="text-[#79c0ff]">FormatDateTime</code>.<code className="text-[#d2a8ff]">getKhmerNewYear</code>(<code className="text-[#79c0ff]">2024</code>);<br />
                             <code className="text-[#79c0ff]">console</code>.<code className="text-[#d2a8ff]">log</code>(kny);<br />
-                            <code className="text-[#8b949e]">/*
+                            <code className="text-[#8b949e]">{'/*'}
                                 Result: {'{'}
-                                date: "2024-04-13T15:17:00.000Z",
+                                date: &quot;2024-04-13T15:17:00.000Z&quot;,
                                 lunarDate: &quot;<span className="font-kantumruy">ថ្ងៃសៅរ៍ ទី៥ ខែចេត្រ ឆ្នាំរោង ឆស័ក ព.ស. ២៥៦៨</span>&quot;,
                                 angel: &quot;<span className="font-kantumruy">មហោធរៈទេវី</span>&quot;
                                 {'}'}
-                                */</code>
+                                {'*/'}</code>
                         </CodeSnippet>
                     </div>
                 </div>

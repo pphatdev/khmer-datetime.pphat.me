@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useNow } from '@/lib/hooks';
 import Footer from "@/components/sections/footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ShowcaseSection } from "@/components/sections/showcase-section";
@@ -10,19 +10,8 @@ import { FaqSection } from "@/components/sections/faq-section";
 import Header from "@/components/sections/header";
 
 export default function HomeContent() {
-    const [mounted, setMounted] = useState(false);
-    const [now, setNow] = useState<Date | null>(null);
-
-    useEffect(() => {
-        setMounted(true);
-        setNow(new Date());
-
-        const timer = setInterval(() => {
-            setNow(new Date());
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }, []);
+    const now = useNow();
+    const mounted = now !== null;
 
     return (
         <div className="min-h-screen font-sans w-full selection:bg-teal-500/30 relative">

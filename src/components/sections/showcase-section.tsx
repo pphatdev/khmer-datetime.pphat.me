@@ -31,7 +31,7 @@ export function ShowcaseSection({ mounted, now }: ShowcaseSectionProps) {
             const nyMoment = KhmerDate.getKhNewYearMoment(safeYear);
             const nyFdt = new FormatDateTime(nyMoment, "DDDD d MMMM, YYYY hh:mm:ss A", "km-KH");
             newYearTime = nyFdt.formatDate();
-        } catch (e) {
+        } catch {
             liveTime = 'Error computing time';
             lunarTime = 'Error computing lunar time';
             newYearTime = 'Error computing New Year';

@@ -27,8 +27,8 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
             const dateObj = customDate ? customDate : (now || new Date());
             const fdt = new FormatDateTime(dateObj, formatStr || "dd-MM-yyyy hh:mm:ss", locale);
             formattedResult = fdt.formatDate();
-        } catch (e: any) {
-            formattedResult = 'Error: ' + e.message;
+        } catch (e) {
+            formattedResult = 'Error: ' + (e instanceof Error ? e.message : String(e));
             hasError = true;
         }
     }

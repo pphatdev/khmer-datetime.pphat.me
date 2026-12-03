@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback, memo, type ReactNode } from 'react';
 import { FormatDateTime } from '@pphatdev/format-datetime';
+import Image from 'next/image';
 import {
     MoonStar,
     Moon,
@@ -505,9 +506,11 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                                 {/* Buddhist Holy Day Badge (ថ្ងៃសីល: ៨កើត, ១៥កើត, ៨រោច, ១៥រោច/១៤រោច) */}
                                 {isBuddhistHolyDay && (
                                     <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 shadow-sm backdrop-blur-md">
-                                        <img 
-                                            src="/buddha.png" 
-                                            alt="ថ្ងៃសីល" 
+                                        <Image
+                                            src="/buddha.png"
+                                            alt="ថ្ងៃសីល"
+                                            width={20}
+                                            height={20}
                                             className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" 
                                         />
                                         <span className="text-xs sm:text-sm font-bold font-kantumruy leading-none">

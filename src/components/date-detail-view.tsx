@@ -16,16 +16,13 @@ import {
     Check,
     Download,
     Share2,
-    Globe,
-    Info,
-    Clock
+    Globe
 } from 'lucide-react';
 import {
     fetchCambodiaHolidays,
     formatDateKey,
     PublicHoliday,
-    KHMER_HOLIDAY_NAMES,
-    SHORT_KHMER_HOLIDAY_NAMES
+    KHMER_HOLIDAY_NAMES
 } from '@/lib/holidays';
 import {
     MoonPhaseGraphic,
@@ -132,7 +129,6 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
     }, [phaseValue]);
 
     const khmerHolidayName = holiday ? (KHMER_HOLIDAY_NAMES[holiday.name] || holiday.name) : null;
-    const shortKhmerHolidayName = holiday ? SHORT_KHMER_HOLIDAY_NAMES[holiday.name] : null;
 
     const handleCopy = useCallback(async () => {
         const textToCopy = `${intlFormatters.fullDate.format(selectedDate)}\n${lunarStrings.full}${khmerHolidayName ? `\nបុណ្យជាតិ: ${khmerHolidayName}` : ''}`;

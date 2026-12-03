@@ -3,6 +3,7 @@
 import React from "react";
 import { ShieldCheck, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import pkg from '../../../package.json';
 
 export default function Footer() {
@@ -41,9 +42,11 @@ export default function Footer() {
                         rel="noreferrer"
                         className="w-full sm:w-auto flex items-center gap-3 p-2 pr-5 rounded-2xl sm:rounded-full bg-white/70 dark:bg-white/5 border border-neutral-200 dark:border-white/10 hover:border-teal-500/30 hover:bg-white dark:hover:bg-white/10 transition-all duration-300 backdrop-blur-xl shadow-sm group"
                     >
-                        <img
+                        <Image
                             src="https://github.com/pphatdev.png"
                             alt="PPhat"
+                            width={40}
+                            height={40}
                             className="w-10 h-10 rounded-xl sm:rounded-full object-cover grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 shrink-0"
                         />
                         <div className="flex flex-col text-left">
@@ -68,12 +71,12 @@ export default function Footer() {
                     <Link href="/holidays" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
                         Holidays
                     </Link>
-                    <a href="/#playground" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                    <Link href="/#playground" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
                         Playground
-                    </a>
-                    <a href="/#faq" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                    </Link>
+                    <Link href="/#faq" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
                         FAQ
-                    </a>
+                    </Link>
                     <a href="/llms.txt" target="_blank" rel="noreferrer" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors flex items-center gap-1">
                         llms.txt
                         <ExternalLink className="w-3 h-3 opacity-60" />

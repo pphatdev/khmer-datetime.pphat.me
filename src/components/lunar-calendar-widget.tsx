@@ -13,6 +13,7 @@ import {
     ArrowUpRight
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useIsClient } from '@/lib/hooks';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import {
     fetchCambodiaHolidays,
@@ -188,6 +189,19 @@ function CalendarGridSkeleton() {
 
 // ─── Main widget ─────────────────────────────────────────────────────────────
 
+/**
+ * Parses /calendar/YYYY/MM[/DD] into a Date (first of the month when no day is given).
+ */
+function parseCalendarPath(pathname: string): Date | null {
+    const parts = pathname.replace(/^\/+|\/+$/g, '').split('/');
+    if (parts[0] !== 'calendar' || parts.length < 3) return null;
+    const y = parseInt(parts[1], 10);
+    const m = parseInt(parts[2], 10) - 1;
+    if (isNaN(y) || isNaN(m) || m < 0 || m > 11) return null;
+    const d = parts[3] ? parseInt(parts[3], 10) : NaN;
+    return !isNaN(d) && d >= 1 && d <= 31 ? new Date(y, m, d) : new Date(y, m, 1);
+}
+
 export function LunarCalendarWidget({
     initialSlug,
 }: {
@@ -252,51 +266,13 @@ export function LunarCalendarWidget({
         return now;
     });
 
-    const [mounted, setMounted] = useState(false);
+    const mounted = useIsClient();
     const [locale, setLocale] = useState(() => searchParams.get('locale') || 'km-KH');
-    const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
-        // 1. Initial slug passed from server / static page params (day specified)
-        if (initialSlug && initialSlug.length >= 3) {
-            const y = parseInt(initialSlug[0], 10);
-            const m = parseInt(initialSlug[1], 10) - 1;
-            const d = parseInt(initialSlug[2], 10);
-            if (!isNaN(y) && !isNaN(m) && !isNaN(d) && m >= 0 && m <= 11 && d >= 1 && d <= 31) {
-                return new Date(y, m, d);
-            }
-        }
-
-        // 2. Client-side pathname (/calendar/2026/11/24)
-        if (typeof window !== 'undefined') {
-            const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
-            if (parts[0] === 'calendar' && parts.length >= 4) {
-                const y = parseInt(parts[1], 10);
-                const m = parseInt(parts[2], 10) - 1;
-                const d = parseInt(parts[3], 10);
-                if (!isNaN(y) && !isNaN(m) && !isNaN(d) && m >= 0 && m <= 11 && d >= 1 && d <= 31) {
-                    return new Date(y, m, d);
-                }
-            }
-        }
-
-        // 3. Fallback to legacy ?date=
-        const dateParam = searchParams.get('date');
-        if (dateParam) {
-            const [y, m, d] = dateParam.split('-').map(Number);
-            if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
-                return new Date(y, m - 1, d);
-            }
-        }
-        return null;
-    });
     const [holidays, setHolidays] = useState<PublicHoliday[]>([]);
     const [isPending, startTransition] = useTransition();
 
     const currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth();
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     // Clean Path URL helper: formats as /calendar/YYYY/MM/DD or /calendar/YYYY/MM
     const updateUrlParams = useCallback((targetDate: Date, selDate?: Date | null, loc?: string) => {
@@ -335,68 +311,55 @@ export function LunarCalendarWidget({
         }
     }, [router, searchParams]);
 
-    // Handle browser back/forward, route changes, or legacy query string migration
+    // Keep state in sync with the URL (back/forward, links, replaceState). Done during render
+    // rather than in an effect so it does not trigger an extra cascading render.
+    const urlKey = `${pathname}?${searchParams.toString()}`;
+    const [syncedUrlKey, setSyncedUrlKey] = useState(urlKey);
+    if (syncedUrlKey !== urlKey) {
+        setSyncedUrlKey(urlKey);
+        const localeParam = searchParams.get('locale');
+        if (localeParam && localeParam !== locale) {
+            setLocale(localeParam);
+        }
+        const fromPath = parseCalendarPath(pathname);
+        if (fromPath) {
+            setCurrentDate(fromPath);
+        }
+    }
+
+    // Migrate legacy query parameters (?date=, ?year=&month=) to the clean path. This only
+    // rewrites the URL; the initial state already reads them, and the sync above follows the new path.
     useEffect(() => {
         const dateParam = searchParams.get('date');
         const yearParam = searchParams.get('year');
         const monthParam = searchParams.get('month');
-        const localeParam = searchParams.get('locale');
+        if (!dateParam && !yearParam && !monthParam) return;
 
-        if (localeParam && localeParam !== locale) {
-            setLocale(localeParam);
-        }
-
-        // If legacy query params are present, migrate immediately to clean path
-        if (dateParam || yearParam || monthParam) {
-            let targetDate: Date | null = null;
-            let selDate: Date | null = null;
-
-            if (dateParam) {
-                const [y, m, d] = dateParam.split('-').map(Number);
-                if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
-                    targetDate = new Date(y, m - 1, d);
-                    selDate = targetDate;
-                }
-            } else if (yearParam || monthParam) {
-                const y = yearParam ? parseInt(yearParam, 10) : currentDate.getFullYear();
-                let m = currentDate.getMonth();
-                if (monthParam) {
-                    m = monthParam.includes('-')
-                        ? parseInt(monthParam.split('-')[1], 10) - 1
-                        : parseInt(monthParam, 10) - 1;
-                }
-                if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
-                    targetDate = new Date(y, m, 1);
-                }
+        let targetDate: Date | null = null;
+        let selDate: Date | null = null;
+        if (dateParam) {
+            const [y, m, d] = dateParam.split('-').map(Number);
+            if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+                targetDate = new Date(y, m - 1, d);
+                selDate = targetDate;
             }
-
-            if (targetDate) {
-                setCurrentDate(targetDate);
-                setSelectedDate(selDate);
-                updateUrlParams(targetDate, selDate, localeParam || locale);
-                return;
+        } else {
+            const y = yearParam ? parseInt(yearParam, 10) : currentDate.getFullYear();
+            let m = currentDate.getMonth();
+            if (monthParam) {
+                m = monthParam.includes('-')
+                    ? parseInt(monthParam.split('-')[1], 10) - 1
+                    : parseInt(monthParam, 10) - 1;
+            }
+            if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
+                targetDate = new Date(y, m, 1);
             }
         }
 
-        // Parse path segments when pathname changes (e.g., /calendar/2026/11/24)
-        const parts = pathname.replace(/^\/+|\/+$/g, '').split('/');
-        if (parts[0] === 'calendar' && parts.length > 1) {
-            const y = parseInt(parts[1], 10);
-            const m = parts[2] ? parseInt(parts[2], 10) - 1 : undefined;
-            const d = parts[3] ? parseInt(parts[3], 10) : undefined;
-
-            if (!isNaN(y) && m !== undefined && !isNaN(m) && m >= 0 && m <= 11) {
-                if (d !== undefined && !isNaN(d) && d >= 1 && d <= 31) {
-                    const target = new Date(y, m, d);
-                    setCurrentDate(target);
-                    setSelectedDate(target);
-                } else {
-                    setCurrentDate(new Date(y, m, 1));
-                    setSelectedDate(null);
-                }
-            }
+        if (targetDate) {
+            updateUrlParams(targetDate, selDate, searchParams.get('locale') || locale);
         }
-    }, [pathname, searchParams, updateUrlParams]);
+    }, [searchParams, updateUrlParams, currentDate, locale]);
 
     // Fetch public holidays dynamically for the current year
     useEffect(() => {
@@ -534,7 +497,6 @@ export function LunarCalendarWidget({
         startTransition(() => {
             const now = new Date();
             setCurrentDate(now);
-            setSelectedDate(null);
             updateUrlParams(now, null, locale);
         });
     }, [locale, updateUrlParams]);

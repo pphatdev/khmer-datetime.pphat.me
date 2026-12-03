@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from "react";
-import { Clock, MoonStar, Home, Menu, X, HelpCircle, BookOpen, Sliders, Calendar, ExternalLink, Sparkles } from "lucide-react";
+import { Home, Menu, X, HelpCircle, BookOpen, Sliders, Calendar, ExternalLink, Sparkles } from "lucide-react";
 import Link from "next/link";
-import pkg from '../../../package.json';
 import { ThemeToggle } from "@/components/theme-toggle";
 import { usePathname } from "next/navigation";
 
@@ -13,10 +12,14 @@ export default function Header() {
     const isHolidays = pathname === "/holidays";
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    // Auto-close mobile menu on route change or resize to desktop
-    useEffect(() => {
+    // Auto-close mobile menu on route change (adjusting state during render, not in an effect)
+    const [menuPathname, setMenuPathname] = useState(pathname);
+    if (menuPathname !== pathname) {
+        setMenuPathname(pathname);
         setMobileMenuOpen(false);
-    }, [pathname]);
+    }
+
+    // Auto-close mobile menu on resize to desktop
 
     useEffect(() => {
         const handleResize = () => {
