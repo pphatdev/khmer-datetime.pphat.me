@@ -1,16 +1,8 @@
-import { BookOpen } from "lucide-react";
 import { CodeSnippet } from "@/components/ui/code-snippet";
 
 export function QuickStartSection() {
     return (
-        <section className="w-full flex flex-col gap-6">
-            <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-black/5 dark:bg-white/5 rounded-xl border border-neutral-200 dark:border-white/10">
-                    <BookOpen className="w-5 h-5 text-neutral-600 dark:text-neutral-300" />
-                </div>
-                <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">Quick Start Guide</h2>
-            </div>
-
+        <div className="w-full flex flex-col gap-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Example 1 */}
                 <div className="bg-neutral-50/80 dark:bg-neutral-900/40 backdrop-blur-xl border border-neutral-200 dark:border-white/5 rounded-3xl p-6 flex flex-col gap-4 hover:border-teal-500/30 transition-colors">
@@ -58,6 +50,6 @@ export function QuickStartSection() {
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
     );
 }

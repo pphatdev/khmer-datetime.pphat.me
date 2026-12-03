@@ -64,7 +64,7 @@ export function CalendarView({ slug }: { slug?: string[] }) {
                 </svg>
 
                 {/* Main Ambient Lights */}
-                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-20 dark:opacity-30 blur-[120px] bg-linear-to-r from-sky-500 via-teal-500 to-green-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
+                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-20 dark:opacity-30 blur-[120px] bg-linear-to-r from-teal-500 via-sky-500 to-indigo-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
             </div>
 
             <Header />

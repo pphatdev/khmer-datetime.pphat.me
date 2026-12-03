@@ -98,7 +98,7 @@ export default function HolidaysPage() {
                 </svg>
 
                 {/* Main Ambient Lights */}
-                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-20 dark:opacity-30 blur-[120px] bg-linear-to-r from-rose-500 via-purple-500 to-teal-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
+                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-20 dark:opacity-30 blur-[120px] bg-linear-to-r from-rose-500 via-indigo-500 to-teal-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
             </div>
 
             <Header />
