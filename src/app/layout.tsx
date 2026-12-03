@@ -209,7 +209,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="km" className={cn(poppins.variable, kantumruyPro.variable, "font-sans")} suppressHydrationWarning>
-            <body className="min-h-screen flex items-center justify-center relative overflow-x-hidden bg-white dark:bg-black text-neutral-900 dark:text-white transition-colors duration-300">
+            <body className="min-h-screen flex items-center justify-center relative overflow-x-hidden bg-neutral-50 dark:bg-night text-neutral-900 dark:text-white transition-colors duration-300">
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

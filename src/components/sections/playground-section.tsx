@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/home/section-heading';
 import { useState } from 'react';
 import { Code2, Globe, Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
@@ -34,13 +35,13 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
     }
 
     return (
-        <section className="w-full">
-            <div className="flex items-center gap-3 mb-8">
-                <div className="p-2 bg-black/5 dark:bg-white/5 rounded-xl border border-neutral-200 dark:border-white/10">
-                    <Code2 className="w-5 h-5 text-neutral-600 dark:text-neutral-300" />
-                </div>
-                <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">Interactive Playground</h2>
-            </div>
+        <section id="playground" aria-labelledby="playground-heading" className="w-full flex flex-col gap-8 scroll-mt-24">
+            <SectionHeading
+                icon={Code2}
+                eyebrow="Playground"
+                title={<span id="playground-heading">Try the formatter live</span>}
+                description="Pick a date and locale, then type a format string. Lunar tokens such as lW, ldlN and lM produce Khmer lunar dates."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Controls */}
@@ -50,7 +51,7 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                         <Popover>
                             <PopoverTrigger
                                 className={cn(
-                                    "flex w-full h-12 items-center justify-start text-left font-normal bg-white/50 dark:bg-black/50 border border-neutral-200 dark:border-white/10 rounded-xl px-4 hover:bg-black/5 dark:hover:bg-white/5 text-neutral-900 dark:text-white transition-all text-base outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500",
+                                    "flex w-full h-12 items-center justify-start text-left font-normal bg-white/50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-white/10 rounded-xl px-4 hover:bg-black/5 dark:hover:bg-white/5 text-neutral-900 dark:text-white transition-all text-base outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500",
                                     !customDate && "text-neutral-500 dark:text-neutral-400"
                                 )}
                             >
@@ -85,7 +86,7 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                             <Globe className="w-5 h-5 text-sky-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <select
                                 id="locale-input"
-                                className="bg-white/50 dark:bg-black/50 border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white pl-11 pr-4 h-12 rounded-xl w-full outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all text-base appearance-none cursor-pointer"
+                                className="bg-white/50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white pl-11 pr-4 h-12 rounded-xl w-full outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all text-base appearance-none cursor-pointer"
                                 value={locale}
                                 onChange={(e) => setLocale(e.target.value)}
                             >
@@ -102,7 +103,7 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                         <input
                             type="text"
                             id="format-input"
-                            className="bg-white/50 dark:bg-black/50 border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white px-4 h-12 rounded-xl w-full outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all font-mono text-sm"
+                            className="bg-white/50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white px-4 h-12 rounded-xl w-full outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all font-mono text-sm"
                             value={formatStr}
                             onChange={(e) => setFormatStr(e.target.value)}
                         />
@@ -133,14 +134,14 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                             <div>
                                 <p className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 mb-2 uppercase tracking-wider">Lunar Tokens</p>
                                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-y-2 gap-x-2 text-[10px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">BBBB</span> BE Year</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">JJJJ</span> JS Year</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">lA</span> Animal</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">lE</span> Sak</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">lM</span> Month</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">ld</span> Day Num</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">lN</span> Phase</div>
-                                    <div><span className="text-purple-500 dark:text-purple-400 font-bold">lW</span> Weekday</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">BBBB</span> BE Year</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">JJJJ</span> JS Year</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">lA</span> Animal</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">lE</span> Sak</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">lM</span> Month</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">ld</span> Day Num</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">lN</span> Phase</div>
+                                    <div><span className="text-amber-600 dark:text-amber-400 font-bold">lW</span> Weekday</div>
                                 </div>
                             </div>
                         </div>
@@ -150,9 +151,9 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                 {/* Result output */}
                 <div className="lg:col-span-7 relative group flex">
                     {/* Animated background glow */}
-                    <div className="absolute -inset-0.5 bg-linear-to-r from-teal-500 via-sky-500 to-green-500 rounded-[2rem] blur-xl opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200" />
+                    <div className="absolute -inset-0.5 bg-linear-to-r from-teal-500 via-sky-500 to-indigo-500 rounded-[2rem] blur-xl opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200" />
 
-                    <div className="bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-3xl border border-neutral-200 dark:border-white/10 rounded-[2rem] p-8 md:p-12 relative overflow-hidden flex flex-col justify-center min-h-75 w-full">
+                    <div className="bg-white/90 dark:bg-neutral-950/90 backdrop-blur-3xl border border-neutral-200 dark:border-white/10 rounded-[2rem] p-8 md:p-12 relative overflow-hidden flex flex-col justify-center min-h-75 w-full">
                         {/* Ambient light orbs */}
                         <div className="absolute -top-32 -right-32 w-64 h-64 bg-teal-500/10 blur-[100px] rounded-full" />
                         <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-sky-500/10 blur-[100px] rounded-full" />
@@ -171,7 +172,7 @@ export function PlaygroundSection({ mounted, now }: PlaygroundSectionProps) {
                                 </span>
                             </div>
 
-                            <div className={`text-4xl md:text-5xl lg:text-[4rem] font-bold tracking-tight text-wrap w-full leading-[1.2] pb-2 ${hasError
+                            <div className={`text-4xl md:text-5xl lg:text-[4rem] font-bold tracking-tight text-wrap w-full leading-[1.5] py-1 ${hasError
                                 ? 'text-red-500 dark:text-red-400'
                                 : 'bg-linear-to-br from-neutral-800 to-neutral-400 dark:from-white dark:to-neutral-500 bg-clip-text text-transparent'
                                 }`}>

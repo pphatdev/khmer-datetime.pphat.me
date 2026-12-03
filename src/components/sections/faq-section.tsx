@@ -241,7 +241,7 @@ function HighlightedCode({ code }: { code: string }) {
     };
 
     return (
-        <div className="relative group bg-[#0d1117] dark:bg-black rounded-xl border border-neutral-200/10 dark:border-white/10 mt-3 overflow-hidden shadow-lg">
+        <div className="relative group bg-[#0d1117] dark:bg-neutral-950 rounded-xl border border-neutral-200/10 dark:border-white/10 mt-3 overflow-hidden shadow-lg">
             <div className="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-white/5 text-[11px] font-mono text-neutral-400">
                 <span className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-teal-500/80 inline-block shadow-sm shadow-teal-500/50" />

@@ -17,6 +17,30 @@
     animation: float 20s infinite alternate;
 }
 
+
+/*
+ * Color system: "moonlit night"
+ * - neutral: cool, slightly navy greys (overrides Tailwind's pure-grey neutral scale site-wide)
+ * - night:   deep navy page background for dark mode
+ * - teal:    brand and primary actions, paired with sky in gradients
+ * - amber:   lunar and Buddhist holy day accents (moonlight)
+ * - rose:    public holidays
+ */
+@theme {
+    --color-neutral-50: oklch(0.985 0.003 264);
+    --color-neutral-100: oklch(0.967 0.006 264);
+    --color-neutral-200: oklch(0.926 0.012 264);
+    --color-neutral-300: oklch(0.87 0.018 264);
+    --color-neutral-400: oklch(0.711 0.028 264);
+    --color-neutral-500: oklch(0.556 0.034 265);
+    --color-neutral-600: oklch(0.446 0.034 265);
+    --color-neutral-700: oklch(0.372 0.034 266);
+    --color-neutral-800: oklch(0.28 0.034 266);
+    --color-neutral-900: oklch(0.212 0.032 267);
+    --color-neutral-950: oklch(0.16 0.028 268);
+    --color-night: oklch(0.135 0.026 268);
+}
+
 @theme inline {
     --font-heading: var(--font-poppins), var(--font-kantumruy), sans-serif;
     --font-sans: var(--font-poppins), var(--font-kantumruy), sans-serif;
@@ -62,24 +86,24 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.985 0.003 264);
+    --foreground: oklch(0.16 0.028 268);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.16 0.028 268);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.16 0.028 268);
+    --primary: oklch(0.6 0.118 184.7);
+    --primary-foreground: oklch(0.985 0.003 264);
+    --secondary: oklch(0.967 0.006 264);
+    --secondary-foreground: oklch(0.212 0.032 267);
+    --muted: oklch(0.967 0.006 264);
+    --muted-foreground: oklch(0.556 0.034 265);
+    --accent: oklch(0.953 0.051 180.8);
+    --accent-foreground: oklch(0.386 0.063 188.4);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: oklch(0.926 0.012 264);
+    --input: oklch(0.926 0.012 264);
+    --ring: oklch(0.704 0.14 182.5);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -97,24 +121,24 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.135 0.026 268);
+    --foreground: oklch(0.985 0.003 264);
+    --card: oklch(0.18 0.03 267);
+    --card-foreground: oklch(0.985 0.003 264);
+    --popover: oklch(0.18 0.03 267);
+    --popover-foreground: oklch(0.985 0.003 264);
+    --primary: oklch(0.777 0.152 181.9);
+    --primary-foreground: oklch(0.16 0.028 268);
+    --secondary: oklch(0.28 0.034 266);
+    --secondary-foreground: oklch(0.985 0.003 264);
+    --muted: oklch(0.28 0.034 266);
+    --muted-foreground: oklch(0.711 0.028 264);
+    --accent: oklch(0.277 0.046 192.5);
+    --accent-foreground: oklch(0.91 0.096 180.4);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --border: oklch(0.926 0.012 264 / 10%);
+    --input: oklch(0.926 0.012 264 / 15%);
+    --ring: oklch(0.6 0.118 184.7);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -141,5 +165,47 @@
 
     html {
         @apply font-sans;
+    }
+}
+/* Gentle hover for the 3D moon on the home page */
+@keyframes moon-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-moon-bob {
+    animation: moon-bob 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-moon-bob {
+        animation: none;
+    }
+}
+
+/* Orbit ring around the 3D moon: tilted into 3D, then spun around its own axis */
+@keyframes orbit-spin {
+    from {
+        transform: rotateZ(-14deg) rotateX(74deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateZ(-14deg) rotateX(74deg) rotateZ(360deg);
+    }
+}
+
+.animate-orbit {
+    transform: rotateZ(-14deg) rotateX(74deg);
+    animation: orbit-spin 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-orbit {
+        animation: none;
     }
 }

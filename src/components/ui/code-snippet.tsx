@@ -12,7 +12,7 @@ export function CodeSnippet({ code, children }: { code: string, children: React.
     };
 
     return (
-        <div className="relative group bg-[#0d1117] dark:bg-black rounded-xl border border-neutral-200/10 dark:border-white/10 mt-auto">
+        <div className="relative group bg-[#0d1117] dark:bg-neutral-950 rounded-xl border border-neutral-200/10 dark:border-white/10 mt-auto">
             <button
                 onClick={handleCopy}
                 className="absolute top-2 right-2 p-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700/80 text-neutral-400 hover:text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md border border-white/5 z-10"
