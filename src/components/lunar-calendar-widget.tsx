@@ -74,14 +74,14 @@ const DayCell = memo(function DayCell({
                 "min-h-16 sm:min-h-20 md:min-h-24 p-1 sm:p-2 rounded-xl sm:rounded-2xl transition-all duration-200 border flex flex-col justify-between relative group/cell cursor-pointer select-none no-underline",
                 // Current vs other month
                 isCurrentMonth
-                    ? "bg-white/70 dark:bg-white/4 border-neutral-200/80 dark:border-white/10 hover:border-teal-500/50 hover:bg-teal-50/30 dark:hover:bg-teal-950/20 hover:shadow-md hover:-translate-y-0.5"
-                    : "bg-neutral-50/40 dark:bg-white/1 border-transparent opacity-35 hover:opacity-75 hover:bg-neutral-100/50 dark:hover:bg-white/5",
+                    ? "bg-white/4 border-white/10 hover:border-teal-500/50 hover:bg-teal-950/20 hover:shadow-md hover:-translate-y-0.5"
+                    : "bg-white/1 border-transparent opacity-35 hover:opacity-75 hover:bg-white/5",
                 // Today styling
-                isTodayCell && "ring-2 ring-teal-500 ring-offset-2 ring-offset-white dark:ring-offset-neutral-950 bg-teal-50/40 dark:bg-teal-950/30 border-teal-500/40",
+                isTodayCell && "ring-2 ring-teal-500 ring-offset-2 ring-offset-neutral-950 bg-teal-950/30 border-teal-500/40",
                 // Holy day subtle background
-                isCurrentMonth && isHolyDay && !isTodayCell && "bg-amber-50/30 dark:bg-amber-950/15 border-amber-500/20",
+                isCurrentMonth && isHolyDay && !isTodayCell && "bg-amber-950/15 border-amber-500/20",
                 // Holiday subtle glow
-                isCurrentMonth && hasHoliday && !isTodayCell && "border-rose-500/30 bg-rose-50/20 dark:bg-rose-950/15"
+                isCurrentMonth && hasHoliday && !isTodayCell && "border-rose-500/30 bg-rose-950/15"
             )}
         >
             {/* Top Row: Solar Day Number + Badges */}
@@ -92,10 +92,10 @@ const DayCell = memo(function DayCell({
                         isTodayCell
                             ? "bg-teal-500 text-white font-extrabold shadow-sm"
                             : isSunday
-                                ? "text-rose-600 dark:text-rose-400 font-extrabold"
+                                ? "text-rose-400 font-extrabold"
                                 : isSaturday
-                                    ? "text-amber-500 dark:text-amber-400 font-extrabold"
-                                    : "text-neutral-700 dark:text-neutral-300"
+                                    ? "text-amber-400 font-extrabold"
+                                    : "text-neutral-300"
                     )}
                 >
                     {date.getDate()}
@@ -116,7 +116,7 @@ const DayCell = memo(function DayCell({
                         {isFullMoon ? (
                             <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 border border-amber-500 shadow-xs shadow-amber-400/50" />
                         ) : isNewMoon ? (
-                            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-neutral-900 dark:bg-neutral-100 border border-neutral-600 dark:border-neutral-400 shadow-xs" />
+                            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-neutral-100 border border-neutral-400 shadow-xs" />
                         ) : (
                             <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-500/80 border border-amber-500" />
                         )}
@@ -130,8 +130,8 @@ const DayCell = memo(function DayCell({
                     className={cn(
                         "text-[9px] sm:text-[11px] md:text-xs font-bold font-kantumruy leading-tight truncate max-w-full tracking-tight",
                         isHolyDay && isCurrentMonth
-                            ? "text-amber-600 dark:text-amber-400 font-extrabold"
-                            : "text-neutral-800 dark:text-neutral-200"
+                            ? "text-amber-400 font-extrabold"
+                            : "text-neutral-200"
                     )}
                 >
                     {lunarDayNum}
@@ -140,8 +140,8 @@ const DayCell = memo(function DayCell({
                     className={cn(
                         "text-[7.5px] sm:text-[9px] md:text-[10px] font-medium font-kantumruy leading-tight truncate max-w-full",
                         isHolyDay && isCurrentMonth
-                            ? "text-amber-600/90 dark:text-amber-400/90 font-bold"
-                            : "text-neutral-500 dark:text-neutral-400"
+                            ? "text-amber-400/90 font-bold"
+                            : "text-neutral-400"
                     )}
                 >
                     {lunarPhase}
@@ -151,7 +151,7 @@ const DayCell = memo(function DayCell({
             {/* Bottom: Holiday Badge (if applicable) */}
             {isCurrentMonth && hasHoliday ? (
                 <div 
-                    className="w-full mt-0.5 px-1 py-0.5 rounded-md bg-rose-500/15 dark:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[7px] sm:text-[8px] md:text-[9.5px] font-bold font-kantumruy truncate text-center leading-tight shadow-2xs z-10"
+                    className="w-full mt-0.5 px-1 py-0.5 rounded-md bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[7px] sm:text-[8px] md:text-[9.5px] font-bold font-kantumruy truncate text-center leading-tight shadow-2xs z-10"
                     title={`${fullKhmerHolidayName} (${holiday?.name})`}
                 >
                     {khmerHolidayName}
@@ -172,15 +172,15 @@ function CalendarGridSkeleton() {
             {Array.from({ length: 35 }).map((_, i) => (
                 <div
                     key={i}
-                    className="min-h-16 sm:min-h-20 md:min-h-24 p-1 sm:p-2 rounded-xl sm:rounded-2xl border border-neutral-200/50 dark:border-white/5 bg-neutral-100/60 dark:bg-white/5 flex flex-col justify-between"
+                    className="min-h-16 sm:min-h-20 md:min-h-24 p-1 sm:p-2 rounded-xl sm:rounded-2xl border border-white/5 bg-white/5 flex flex-col justify-between"
                 >
                     <div className="flex items-center justify-between">
-                        <div className="w-5 h-5 rounded-full bg-neutral-200/80 dark:bg-white/10" />
-                        <div className="w-3.5 h-3.5 rounded-full bg-neutral-200/50 dark:bg-white/5" />
+                        <div className="w-5 h-5 rounded-full bg-white/10" />
+                        <div className="w-3.5 h-3.5 rounded-full bg-white/5" />
                     </div>
                     <div className="flex flex-col items-center gap-1.5 my-auto">
-                        <div className="w-10 sm:w-14 h-3 rounded-md bg-neutral-200/80 dark:bg-white/10" />
-                        <div className="w-6 sm:w-8 h-2 rounded bg-neutral-200/50 dark:bg-white/5" />
+                        <div className="w-10 sm:w-14 h-3 rounded-md bg-white/10" />
+                        <div className="w-6 sm:w-8 h-2 rounded bg-white/5" />
                     </div>
                     <div className="h-1.5 sm:h-2" />
                 </div>
@@ -452,17 +452,17 @@ export function LunarCalendarWidget({
     return (
         <div className="w-full relative group">
             {/* Ambient Background Glow */}
-            <div className="absolute -inset-0.5 bg-linear-to-r from-teal-500/30 via-indigo-500/30 to-sky-500/30 rounded-3xl blur-2xl opacity-40 group-hover:opacity-70 transition duration-1000 group-hover:duration-200 pointer-events-none" />
+            <div className="absolute -inset-0.5 bg-linear-to-r from-teal-500/30 via-teal-700/30 to-sky-500/30 rounded-3xl blur-2xl opacity-40 group-hover:opacity-70 transition duration-1000 group-hover:duration-200 pointer-events-none" />
             
-            <div className="bg-white/80 dark:bg-neutral-950/80 backdrop-blur-3xl border border-neutral-200 dark:border-white/10 rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 relative overflow-hidden flex flex-col w-full shadow-xl">
+            <div className="bg-neutral-950/80 backdrop-blur-3xl border border-white/10 rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 relative overflow-hidden flex flex-col w-full shadow-xl">
                 
                 {/* Top Info Bar (Quick Public Holiday Link & API) */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-4 border-b border-neutral-200/60 dark:border-white/10 relative z-10">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-4 border-b border-white/10 relative z-10">
                     <div className="flex items-center gap-2">
                         {currentMonthHolidays.length > 0 ? (
                             <Link
                                 href={`/holidays?year=${currentYear}&month=${currentMonth + 1}`}
-                                className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition-colors"
+                                className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition-colors"
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
                                 {currentMonthHolidays.length} Public Holiday{currentMonthHolidays.length > 1 ? 's' : ''} in {monthNames[currentMonth]}
@@ -478,17 +478,17 @@ export function LunarCalendarWidget({
                     <div className="flex items-center gap-3">
                         <Link
                             href="/holidays"
-                            className="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1"
+                            className="text-xs font-semibold text-teal-400 hover:underline flex items-center gap-1"
                         >
                             View All Holidays
                             <ArrowUpRight className="w-3.5 h-3.5" />
                         </Link>
-                        <span className="text-neutral-300 dark:text-white/10">•</span>
+                        <span className="text-white/10">•</span>
                         <a
                             href={`https://nagerholidays.com/api/v4/Holidays/KH/${currentYear}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[11px] text-neutral-400 dark:text-neutral-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors flex items-center gap-0.5"
+                            className="text-[11px] text-neutral-500 hover:text-teal-400 transition-colors flex items-center gap-0.5"
                             title="Official Nager.Date Public Holiday API"
                         >
                             API: Nager.Date
@@ -501,14 +501,14 @@ export function LunarCalendarWidget({
                 <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-8 relative z-10">
                     {/* Month / Year & Lunar Tag */}
                     <div className="flex items-center gap-3">
-                        <div className="p-2 sm:p-3 bg-teal-500/10 dark:bg-teal-500/20 rounded-xl sm:rounded-2xl border border-teal-500/20 shadow-inner shrink-0">
-                            <MoonStar className="w-5 h-5 sm:w-7 sm:h-7 text-teal-600 dark:text-teal-400" />
+                        <div className="p-2 sm:p-3 bg-teal-500/20 rounded-xl sm:rounded-2xl border border-teal-500/20 shadow-inner shrink-0">
+                            <MoonStar className="w-5 h-5 sm:w-7 sm:h-7 text-teal-400" />
                         </div>
                         <div className="min-w-0">
-                            <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight truncate">
+                            <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight truncate">
                                 {monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}
                             </h2>
-                            <p className="text-xs sm:text-sm font-medium text-teal-600 dark:text-teal-400 mt-0.5 font-kantumruy truncate">
+                            <p className="text-xs sm:text-sm font-medium text-teal-400 mt-0.5 font-kantumruy truncate">
                                 {currentMonthLunarLabel}
                             </p>
                         </div>
@@ -518,7 +518,7 @@ export function LunarCalendarWidget({
                     <div className="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between sm:justify-end">
                         <div className="w-1/2 sm:w-37.5">
                             <Select value={locale} onValueChange={handleLocaleChange}>
-                                <SelectTrigger className="w-full bg-neutral-100/80 dark:bg-white/5 border border-neutral-200/50 dark:border-white/10 text-neutral-900 dark:text-white rounded-xl backdrop-blur-md focus:ring-teal-500 focus:border-teal-500 font-medium text-xs sm:text-sm h-9 sm:h-10">
+                                <SelectTrigger className="w-full bg-white/5 border border-white/10 text-white rounded-xl backdrop-blur-md focus:ring-teal-500 focus:border-teal-500 font-medium text-xs sm:text-sm h-9 sm:h-10">
                                     <div className="flex items-center gap-1.5 truncate">
                                         <Globe className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
                                         <SelectValue placeholder="Language" />
@@ -533,19 +533,19 @@ export function LunarCalendarWidget({
                             </Select>
                         </div>
 
-                        <div className="flex items-center gap-0.5 sm:gap-1 bg-neutral-100/80 dark:bg-white/5 p-1 rounded-xl sm:rounded-2xl border border-neutral-200/50 dark:border-white/5 backdrop-blur-md shrink-0">
+                        <div className="flex items-center gap-0.5 sm:gap-1 bg-white/5 p-1 rounded-xl sm:rounded-2xl border border-white/5 backdrop-blur-md shrink-0">
                             <button 
                                 type="button"
                                 onClick={prevMonth}
                                 aria-label="Previous Month"
-                                className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl hover:bg-white hover:shadow-sm dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300 transition-all cursor-pointer"
+                                className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl hover:shadow-sm hover:bg-white/10 text-neutral-300 transition-all cursor-pointer"
                             >
                                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
                             <button 
                                 type="button"
                                 onClick={jumpToToday}
-                                className="px-2.5 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm font-bold rounded-lg sm:rounded-xl hover:bg-white hover:shadow-sm dark:hover:bg-white/10 text-neutral-700 dark:text-neutral-200 transition-all cursor-pointer"
+                                className="px-2.5 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm font-bold rounded-lg sm:rounded-xl hover:shadow-sm hover:bg-white/10 text-neutral-200 transition-all cursor-pointer"
                             >
                                 Today
                             </button>
@@ -553,7 +553,7 @@ export function LunarCalendarWidget({
                                 type="button"
                                 onClick={nextMonth}
                                 aria-label="Next Month"
-                                className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl hover:bg-white hover:shadow-sm dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300 transition-all cursor-pointer"
+                                className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl hover:shadow-sm hover:bg-white/10 text-neutral-300 transition-all cursor-pointer"
                             >
                                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
@@ -571,10 +571,10 @@ export function LunarCalendarWidget({
                                 className={cn(
                                     "text-center text-[10px] sm:text-xs font-bold uppercase tracking-wider py-1 truncate",
                                     idx === 0 
-                                        ? "text-rose-600 dark:text-rose-400 font-extrabold" 
+                                        ? "text-rose-400 font-extrabold" 
                                         : idx === 6
-                                            ? "text-amber-500 dark:text-amber-400 font-extrabold"
-                                            : "text-neutral-400 dark:text-neutral-500"
+                                            ? "text-amber-400 font-extrabold"
+                                            : "text-neutral-500"
                                 )}
                             >
                                 {day}

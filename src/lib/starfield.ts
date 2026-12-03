@@ -1,6 +1,6 @@
 /**
- * Deterministic starfield for the home hero. Stars are generated in normalized coordinates
- * (0..1) so the same sky is drawn at any canvas size.
+ * Deterministic starfield for the home page. Stars are generated in normalized coordinates
+ * (0..1) so the same sky is drawn at any canvas size, and scroll past at speeds set by depth.
  */
 
 export interface Star {
@@ -10,8 +10,8 @@ export interface Star {
     alpha: number;    // base brightness 0..1
     twinkle: number;  // radians per second
     phase: number;    // radians
-    tint: [number, number, number]; // RGB in dark mode
-    depth: number;    // 0 (far) .. 1 (near), used for parallax
+    tint: [number, number, number]; // RGB
+    depth: number;    // 0 (far) .. 1 (near): nearer stars scroll faster and streak
 }
 
 export interface ShootingStar {
@@ -41,7 +41,7 @@ const TINTS: [number, number, number][] = [
     [255, 255, 255],
     [202, 222, 255], // blue-white
     [255, 236, 210], // warm
-    [190, 245, 238], // teal hint, matching the brand
+    [175, 215, 232], // pale cyan hint, matching the brand
 ];
 
 /**
@@ -124,4 +124,34 @@ export function shootingStarAt(star: ShootingStar, time: number) {
         // fade in quickly, fade out over the second half
         opacity: progress < 0.15 ? progress / 0.15 : progress > 0.5 ? (1 - progress) / 0.5 : 1,
     };
+}
+
+/** Stars wrap within the viewport plus this margin (CSS pixels) so none pop in at the edges. */
+export const STAR_WRAP_MARGIN = 24;
+
+/**
+ * Scroll speed of a star relative to the page: far stars barely move, near ones drift quickly.
+ * Returned as a fraction of the scroll distance.
+ */
+export function starSpeed(depth: number): number {
+    return 0.04 + 0.5 * depth * depth;
+}
+
+/**
+ * On-screen y of a star after scrolling `scroll` pixels. Stars wrap around the viewport,
+ * so the field never runs out however far the page scrolls.
+ */
+export function starScreenY(star: Star, height: number, scroll: number): number {
+    const span = height + STAR_WRAP_MARGIN * 2;
+    const y = star.y * span - scroll * starSpeed(star.depth);
+    return (((y % span) + span) % span) - STAR_WRAP_MARGIN;
+}
+
+/**
+ * Length of a star's motion streak for a scroll velocity in pixels per second.
+ * Only near stars streak noticeably, and only while scrolling fast.
+ */
+export function streakLength(star: Star, velocity: number): number {
+    const length = Math.abs(velocity) * starSpeed(star.depth) * 0.035;
+    return length < 1.5 ? 0 : Math.min(length, 70);
 }

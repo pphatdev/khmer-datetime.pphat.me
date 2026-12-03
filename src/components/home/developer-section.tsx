@@ -28,7 +28,7 @@ function InstallCommand() {
 
     return (
         <div className="w-full md:w-auto flex flex-col gap-2">
-            <div role="tablist" aria-label="Package manager" className="flex items-center gap-1 bg-neutral-100/80 dark:bg-neutral-900/40 p-1 rounded-lg border border-neutral-200 dark:border-white/5 w-fit">
+            <div role="tablist" aria-label="Package manager" className="flex items-center gap-1 bg-neutral-900/40 p-1 rounded-lg border border-white/5 w-fit">
                 {(Object.keys(installCommands) as PkgManager[]).map(pm => (
                     <button
                         key={pm}
@@ -38,23 +38,23 @@ function InstallCommand() {
                         className={cn(
                             'px-3 py-1.5 rounded-md text-xs font-medium transition-all',
                             pkgManager === pm
-                                ? 'bg-white shadow-sm text-neutral-900 dark:bg-white/10 dark:text-white'
-                                : 'text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/5'
+                                ? 'shadow-sm bg-white/10 text-white'
+                                : 'text-neutral-500 hover:text-neutral-300 hover:bg-white/5'
                         )}
                     >
                         {pm}
                     </button>
                 ))}
             </div>
-            <div className="flex items-center gap-3 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-white/10 p-1.5 pl-4 rounded-xl hover:border-teal-500/50 transition-colors">
-                <span className="text-neutral-400 dark:text-neutral-500 font-mono select-none">$</span>
-                <code className="text-teal-700 dark:text-teal-300 text-sm font-mono flex-1 whitespace-nowrap overflow-x-auto">
+            <div className="flex items-center gap-3 bg-neutral-900/60 backdrop-blur-xl border border-white/10 p-1.5 pl-4 rounded-xl hover:border-teal-500/50 transition-colors">
+                <span className="text-neutral-500 font-mono select-none">$</span>
+                <code className="text-teal-300 text-sm font-mono flex-1 whitespace-nowrap overflow-x-auto">
                     {installCommands[pkgManager]}
                 </code>
                 <button
                     onClick={handleCopy}
                     aria-label="Copy install command"
-                    className="p-2 bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 rounded-lg transition-colors text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white shrink-0"
+                    className="p-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-neutral-400 hover:text-white shrink-0"
                 >
                     {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -78,8 +78,8 @@ export function DeveloperSection() {
                 }
                 aside={<InstallCommand />}
             />
-            <div className="flex items-center gap-2 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
-                <Package className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-neutral-300">
+                <Package className="w-4 h-4 text-teal-400" />
                 Quick start
             </div>
             <QuickStartSection />

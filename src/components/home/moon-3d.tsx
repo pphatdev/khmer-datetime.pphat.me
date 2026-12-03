@@ -106,13 +106,13 @@ export function Moon3D({ phase, size = 180, label }: Moon3DProps) {
                 aria-hidden="true"
                 className="absolute inset-0 rounded-full blur-3xl"
                 style={{
-                    background: `radial-gradient(circle, rgba(253, 230, 138, ${glow}) 0%, rgba(45, 212, 191, 0.12) 45%, rgba(45, 212, 191, 0) 68%)`,
+                    background: `radial-gradient(circle, rgba(253, 230, 138, ${glow}) 0%, rgba(98, 191, 224, 0.12) 45%, rgba(98, 191, 224, 0) 68%)`,
                 }}
             />
             {/* Contact shadow that sells the floating sphere */}
             <div
                 aria-hidden="true"
-                className="absolute left-1/2 -translate-x-1/2 rounded-[50%] bg-neutral-900/20 dark:bg-black/60 blur-lg"
+                className="absolute left-1/2 -translate-x-1/2 rounded-[50%] bg-black/60 blur-lg"
                 style={{ width: '46%', height: '7%', bottom: '4%' }}
             />
             <div className="absolute inset-0 flex items-center justify-center animate-moon-bob" style={{ perspective: 900 }}>
@@ -135,8 +135,8 @@ export function Moon3D({ phase, size = 180, label }: Moon3DProps) {
                         className="pointer-events-none absolute left-1/2 top-1/2 w-[138%] aspect-square -translate-x-1/2 -translate-y-1/2"
                         style={{ transformStyle: 'preserve-3d' }}
                     >
-                        <div className="animate-orbit absolute inset-0 rounded-full border border-teal-600/30 dark:border-teal-300/30">
-                            <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rounded-full bg-teal-500 dark:bg-teal-300 shadow-[0_0_12px_3px_rgba(45,212,191,0.7)]" />
+                        <div className="animate-orbit absolute inset-0 rounded-full border border-teal-300/30">
+                            <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rounded-full bg-teal-300 shadow-[0_0_12px_3px_rgba(98, 191, 224,0.7)]" />
                         </div>
                     </div>
                 </div>

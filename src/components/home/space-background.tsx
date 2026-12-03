@@ -1,24 +1,56 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { createShootingStar, generateStars, shootingStarAt, starAlpha, starCount, type ShootingStar } from '@/lib/starfield';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import {
+    createShootingStar,
+    generateStars,
+    shootingStarAt,
+    starAlpha,
+    starCount,
+    starScreenY,
+    streakLength,
+    type ShootingStar,
+} from '@/lib/starfield';
 
-/** Twinkling is slow, so 30 frames per second is plenty */
-const FRAME_INTERVAL_MS = 33;
-/** Seconds between shooting stars (randomized within this range), dark mode only */
+/** Idle twinkling only needs 30 frames per second; scrolling redraws every frame */
+const IDLE_FRAME_MS = 33;
+/** Seconds between shooting stars (randomized within this range) */
 const SHOOTING_STAR_GAP: [number, number] = [6, 14];
-/** How much nearer stars lag behind scrolling, for depth */
-const PARALLAX = 0.18;
-
-function isDark(): boolean {
-    return document.documentElement.classList.contains('dark');
-}
 
 function prefersReducedMotion(): boolean {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Canvas starfield: twinkling stars, a faint Milky Way band and the odd shooting star. */
+/**
+ * Publishes the scroll position as the `--scroll` CSS variable on <html> (unitless pixels).
+ * Parallax layers, the receding moon and the scroll cue read it in CSS, so scrolling never
+ * re-renders React.
+ */
+function useScrollVariable() {
+    useEffect(() => {
+        const root = document.documentElement;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            root.style.setProperty('--scroll', String(Math.round(window.scrollY)));
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            cancelAnimationFrame(frame);
+            root.style.removeProperty('--scroll');
+        };
+    }, []);
+}
+
+/**
+ * Full-viewport starfield. Stars drift past at speeds set by their depth as the page scrolls,
+ * wrap around so the field never ends, and stretch into streaks while scrolling fast.
+ */
 function Starfield() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -31,18 +63,16 @@ function Starfield() {
         let width = 0;
         let height = 0;
         let stars = generateStars(0);
-        let dark = isDark();
         let shooting: ShootingStar | null = null;
         let nextShooting = SHOOTING_STAR_GAP[0];
-        let scrollY = window.scrollY;
-        let visible = true;
+        let lastScroll = window.scrollY;
+        let velocity = 0; // smoothed scroll speed, pixels per second
         let dirty = true;
 
         const resize = () => {
-            const rect = canvas.getBoundingClientRect();
             const ratio = Math.min(window.devicePixelRatio || 1, 2);
-            width = rect.width;
-            height = rect.height;
+            width = window.innerWidth;
+            height = window.innerHeight;
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -50,14 +80,31 @@ function Starfield() {
             dirty = true;
         };
 
-        const draw = (time: number) => {
+        const draw = (time: number, scroll: number) => {
             context.clearRect(0, 0, width, height);
+            context.lineCap = 'round';
             for (const star of stars) {
-                const alpha = (reducedMotion ? star.alpha : starAlpha(star, time)) * (dark ? 1 : 0.45);
-                const [r, g, b] = dark ? star.tint : [71, 85, 120];
+                const alpha = reducedMotion ? star.alpha : starAlpha(star, time);
+                const [r, g, b] = star.tint;
                 const x = star.x * width;
-                const y = star.y * height - scrollY * PARALLAX * star.depth;
-                if (y < -4 || y > height + 4) continue;
+                const y = starScreenY(star, height, reducedMotion ? 0 : scroll);
+                const streak = reducedMotion ? 0 : streakLength(star, velocity);
+
+                if (streak > 0) {
+                    // Scrolling down moves stars up, so the trail points down (and vice versa)
+                    const tailY = y + Math.sign(velocity) * streak;
+                    const gradient = context.createLinearGradient(x, y, x, tailY);
+                    gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+                    gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+                    context.strokeStyle = gradient;
+                    context.lineWidth = Math.max(0.8, star.radius * 1.4);
+                    context.beginPath();
+                    context.moveTo(x, y);
+                    context.lineTo(x, tailY);
+                    context.stroke();
+                    continue;
+                }
+
                 context.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
                 if (star.radius < 0.8) {
                     const size = star.radius * 2;
@@ -66,8 +113,7 @@ function Starfield() {
                     context.beginPath();
                     context.arc(x, y, star.radius, 0, Math.PI * 2);
                     context.fill();
-                    if (dark && star.radius > 1.2) {
-                        // soft glow around the brightest stars
+                    if (star.radius > 1.2) {
                         context.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha * 0.12})`;
                         context.beginPath();
                         context.arc(x, y, star.radius * 4, 0, Math.PI * 2);
@@ -76,97 +122,131 @@ function Starfield() {
                 }
             }
 
-            if (dark && !reducedMotion) {
-                if (!shooting && time >= nextShooting) {
-                    shooting = createShootingStar(width, height, time);
-                }
-                const streak = shooting ? shootingStarAt(shooting, time) : null;
-                if (streak) {
-                    const gradient = context.createLinearGradient(streak.tailX, streak.tailY, streak.headX, streak.headY);
-                    gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                    gradient.addColorStop(1, `rgba(220, 245, 255, ${0.9 * streak.opacity})`);
-                    context.strokeStyle = gradient;
-                    context.lineWidth = 1.4;
-                    context.lineCap = 'round';
-                    context.beginPath();
-                    context.moveTo(streak.tailX, streak.tailY);
-                    context.lineTo(streak.headX, streak.headY);
-                    context.stroke();
-                } else if (shooting) {
-                    shooting = null;
-                    const [min, max] = SHOOTING_STAR_GAP;
-                    nextShooting = time + min + Math.random() * (max - min);
-                }
+            if (reducedMotion) return;
+            if (!shooting && time >= nextShooting) {
+                shooting = createShootingStar(width, height, time);
+            }
+            const trail = shooting ? shootingStarAt(shooting, time) : null;
+            if (trail) {
+                const gradient = context.createLinearGradient(trail.tailX, trail.tailY, trail.headX, trail.headY);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                gradient.addColorStop(1, `rgba(220, 245, 255, ${0.9 * trail.opacity})`);
+                context.strokeStyle = gradient;
+                context.lineWidth = 1.4;
+                context.beginPath();
+                context.moveTo(trail.tailX, trail.tailY);
+                context.lineTo(trail.headX, trail.headY);
+                context.stroke();
+            } else if (shooting) {
+                shooting = null;
+                const [min, max] = SHOOTING_STAR_GAP;
+                nextShooting = time + min + Math.random() * (max - min);
             }
         };
 
         resize();
-        const resizeObserver = new ResizeObserver(resize);
-        resizeObserver.observe(canvas);
-        const intersectionObserver = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-        });
-        intersectionObserver.observe(canvas);
-        // Follow theme switches (next-themes toggles the class on <html>)
-        const themeObserver = new MutationObserver(() => {
-            dark = isDark();
-            dirty = true;
-        });
-        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-        const onScroll = () => {
-            scrollY = window.scrollY;
-            dirty = true;
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', resize);
 
         let frame = 0;
         let lastDraw = -Infinity;
-        const start = performance.now();
+        let lastTick = performance.now();
+        const start = lastTick;
         const tick = (now: number) => {
             frame = requestAnimationFrame(tick);
-            if (!visible) return;
-            // With reduced motion, redraw only when something changed (resize, theme, scroll)
-            if (reducedMotion ? !dirty : now - lastDraw < FRAME_INTERVAL_MS) return;
+            const scroll = window.scrollY;
+            const dt = Math.max(1, now - lastTick) / 1000;
+            lastTick = now;
+            // Exponentially smoothed scroll velocity, so streaks grow and fade gently
+            velocity = velocity * 0.82 + ((scroll - lastScroll) / dt) * 0.18;
+            if (Math.abs(velocity) < 1) velocity = 0;
+            const scrolled = scroll !== lastScroll;
+            lastScroll = scroll;
+
+            if (reducedMotion) {
+                if (!dirty) return;
+            } else if (!scrolled && velocity === 0 && now - lastDraw < IDLE_FRAME_MS) {
+                return;
+            }
             lastDraw = now;
             dirty = false;
-            draw((now - start) / 1000);
+            draw((now - start) / 1000, scroll);
         };
         frame = requestAnimationFrame(tick);
 
         return () => {
             cancelAnimationFrame(frame);
-            resizeObserver.disconnect();
-            intersectionObserver.disconnect();
-            themeObserver.disconnect();
-            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', resize);
         };
     }, []);
 
     return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />;
 }
 
+/** A layer that moves `speed` times the scroll distance (see `.parallax` in globals.css). */
+function Layer({ speed, className, children }: { speed: number; className?: string; children?: ReactNode }) {
+    return (
+        <div className={`parallax absolute inset-x-0 top-0 ${className ?? ''}`} style={{ '--speed': speed } as CSSProperties}>
+            {children}
+        </div>
+    );
+}
+
+/** A small planet with a tilted ring, drawn with gradients. */
+function RingedPlanet() {
+    return (
+        <div className="relative size-28 sm:size-36">
+            <div className="absolute left-1/2 top-1/2 h-[34%] w-[190%] -translate-x-1/2 -translate-y-1/2 -rotate-18 rounded-[50%] border-[3px] border-amber-200/40 shadow-[0_0_20px_rgba(253,230,138,0.15)]" />
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fde68a_0%,#d97706_45%,#451a03_100%)] shadow-[inset_-14px_-10px_30px_rgba(0,0,0,0.65)]" />
+            {/* Front half of the ring, drawn over the planet */}
+            <div className="absolute left-1/2 top-1/2 h-[34%] w-[190%] -translate-x-1/2 -translate-y-1/2 -rotate-18 rounded-[50%] border-[3px] border-amber-100/60 [clip-path:inset(50%_0_0_0)]" />
+        </div>
+    );
+}
+
 /**
- * Space backdrop for the top of the home page: a night sky with nebula glows and a faint
- * Milky Way in dark mode, a pale dawn sky with faint stars in light mode. Fades into the page.
+ * Fixed space backdrop for the whole home page. Layers sit at different depths and move at
+ * different speeds as the page scrolls, so the visitor seems to travel through space:
+ * deep-space gradient, Milky Way, nebulae, passing planets and a galaxy, then the starfield.
  */
 export function SpaceBackground() {
+    useScrollVariable();
+
     return (
-        <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[min(1100px,120vh)] overflow-hidden mask-[linear-gradient(to_bottom,black_55%,transparent)]"
-        >
-            {/* Sky base: deep space at night, a soft dawn wash by day */}
-            <div className="absolute inset-0 bg-linear-to-b from-indigo-100/70 via-sky-50/40 to-transparent dark:from-[oklch(0.17_0.05_275)] dark:via-[oklch(0.14_0.035_268)] dark:to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-night">
+            {/* Deep space: ocean blue near the top, fading to near-black navy further down */}
+            <Layer speed={0.05} className="h-[300vh] bg-linear-to-b from-[oklch(0.25_0.06_243)] via-[oklch(0.16_0.045_248)] to-[oklch(0.115_0.03_252)]" />
 
-            {/* Milky Way: a faint diagonal band */}
-            <div className="absolute left-1/2 top-1/2 h-[38%] w-[160%] -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.10),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(165,180,252,0.10),rgba(45,212,191,0.04)_45%,transparent_70%)] blur-2xl" />
+            {/* Milky Way bands */}
+            <Layer speed={0.08} className="h-[300vh]">
+                <div className="absolute left-1/2 top-[18vh] h-[45vh] w-[170%] -translate-x-1/2 -rotate-28 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(158,205,220,0.11),rgba(91,147,174,0.05)_45%,transparent_70%)] blur-2xl" />
+                <div className="absolute left-1/2 top-[150vh] h-[40vh] w-[170%] -translate-x-1/2 rotate-22 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(158,205,220,0.07),transparent_70%)] blur-2xl" />
+            </Layer>
 
-            {/* Nebula glows */}
-            <div className="absolute -top-40 -left-32 h-130 w-130 rounded-full bg-indigo-400/25 dark:bg-indigo-600/25 blur-[120px]" />
-            <div className="absolute top-10 right-[-8%] h-120 w-120 rounded-full bg-teal-300/25 dark:bg-teal-500/15 blur-[120px]" />
-            <div className="absolute top-[45%] left-[30%] h-90 w-90 rounded-full bg-sky-300/20 dark:bg-indigo-400/10 blur-[110px]" />
+            {/* Nebulae drifting past */}
+            <Layer speed={0.18} className="h-[400vh]">
+                <div className="absolute -top-40 -left-32 h-130 w-130 rounded-full bg-teal-800/45 blur-[120px]" />
+                <div className="absolute top-[5vh] right-[-8%] h-120 w-120 rounded-full bg-teal-400/14 blur-[120px]" />
+                <div className="absolute top-[95vh] left-[-12%] h-140 w-140 rounded-full bg-sky-600/15 blur-[140px]" />
+                <div className="absolute top-[150vh] right-[-10%] h-150 w-150 rounded-full bg-teal-700/25 blur-[150px]" />
+                <div className="absolute top-[230vh] left-[20%] h-130 w-130 rounded-full bg-teal-600/15 blur-[140px]" />
+                <div className="absolute top-[300vh] right-[5%] h-120 w-120 rounded-full bg-indigo-500/10 blur-[140px]" />
+            </Layer>
+
+            {/* Celestial bodies passing by, nearer than the nebulae */}
+            <Layer speed={0.45} className="h-[500vh]">
+                <div className="absolute top-[120vh] right-[6%] opacity-80">
+                    <RingedPlanet />
+                </div>
+                {/* Distant spiral galaxy */}
+                <div className="absolute top-[210vh] left-[4%] h-40 w-72 -rotate-25 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.55)_0%,rgba(205,216,224,0.25)_18%,rgba(91,147,174,0.1)_45%,transparent_70%)] blur-[2px]" />
+                {/* Small red planet */}
+                <div className="absolute top-[300vh] right-[14%] size-14 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fecaca_0%,#dc2626_50%,#450a0a_100%)] shadow-[inset_-8px_-6px_16px_rgba(0,0,0,0.6),0_0_30px_rgba(248,113,113,0.2)] opacity-80" />
+            </Layer>
 
             <Starfield />
+
+            {/* Vignette keeps text readable at the edges */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(1,8,18,0.6)_100%)]" />
         </div>
     );
 }

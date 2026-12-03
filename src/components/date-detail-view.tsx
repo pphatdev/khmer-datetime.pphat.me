@@ -192,7 +192,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
         <div className="min-h-screen font-sans w-full selection:bg-teal-500/30 relative flex flex-col items-center overflow-x-hidden">
             {/* Background Atmosphere */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <svg className="absolute inset-0 h-full w-full stroke-black/5 dark:stroke-white/5 mask-[radial-gradient(100%_100%_at_top_center,white,transparent)]">
+                <svg className="absolute inset-0 h-full w-full stroke-white/5 mask-[radial-gradient(100%_100%_at_top_center,white,transparent)]">
                     <defs>
                         <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" x="-1" y="-1">
                             <path d="M.5 40V.5H40" fill="none" strokeDasharray="4 4" />
@@ -200,7 +200,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                     </defs>
                     <rect width="100%" height="100%" strokeWidth="0" fill="url(#grid)" />
                 </svg>
-                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-20 dark:opacity-30 blur-[120px] bg-linear-to-r from-teal-500 via-sky-500 to-indigo-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
+                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-250 h-125 opacity-30 blur-[120px] bg-linear-to-r from-teal-500 via-sky-500 to-teal-800 rounded-full mix-blend-screen" />
             </div>
 
             <Header />
@@ -211,7 +211,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                 <div className="w-full flex items-center justify-between gap-2 pb-4">
                     <Link
                         href={monthUrl}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-200 transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span suppressHydrationWarning>Back to {intlFormatters.monthLong.format(selectedDate)} {year}</span>
@@ -220,14 +220,14 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                     <div className="flex items-center gap-1 sm:gap-2">
                         <Link
                             href={prevUrl}
-                            className="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300 transition-colors"
+                            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 transition-colors"
                             title="Previous Day"
                         >
                             <ChevronLeft className="w-4 h-4" />
                         </Link>
                         <Link
                             href={nextUrl}
-                            className="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300 transition-colors"
+                            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 transition-colors"
                             title="Next Day"
                         >
                             <ChevronRight className="w-4 h-4" />
@@ -236,24 +236,24 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                 </div>
 
                 {/* Hero Card */}
-                <section className="w-full rounded-3xl bg-white/80 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-white/10 p-6 sm:p-10 backdrop-blur-2xl shadow-xl flex flex-col md:flex-row items-center md:items-start justify-between gap-6 sm:gap-8 relative overflow-hidden">
+                <section className="w-full rounded-3xl bg-neutral-900/60 border border-white/10 p-6 sm:p-10 backdrop-blur-2xl shadow-xl flex flex-col md:flex-row items-center md:items-start justify-between gap-6 sm:gap-8 relative overflow-hidden">
                     <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1 min-w-0">
                         {/* Badges */}
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/20">
                                 <MoonStar className="w-3.5 h-3.5" />
                                 <span>Khmer Lunar Date</span>
                             </span>
 
                             {isBuddhistHolyDay && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/25">
                                     <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500/30" />
                                     <span>{holyDayLabel}</span>
                                 </span>
                             )}
 
                             {holiday && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/25">
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
                                     <span>{khmerHolidayName || holiday.name}</span>
                                 </span>
@@ -261,23 +261,23 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                         </div>
 
                         {/* Full Khmer Lunar Date Headline */}
-                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-neutral-900 dark:text-white font-kantumruy tracking-tight leading-snug mb-2">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-kantumruy tracking-tight leading-snug mb-2">
                             {lunarStrings.full}
                         </h1>
 
                         {/* Gregorian Date Subtitle */}
-                        <p className="text-sm sm:text-base text-neutral-500 dark:text-neutral-400 font-medium" suppressHydrationWarning>
-                            {intlFormatters.fullDate.format(selectedDate)} • ISO: <span className="font-mono text-neutral-700 dark:text-neutral-300">{dateKey}</span>
+                        <p className="text-sm sm:text-base text-neutral-400 font-medium" suppressHydrationWarning>
+                            {intlFormatters.fullDate.format(selectedDate)} • ISO: <span className="font-mono text-neutral-300">{dateKey}</span>
                         </p>
                     </div>
 
                     {/* Moon Phase Graphic & Illumination */}
-                    <div className="flex flex-col items-center justify-center p-5 rounded-2xl bg-neutral-100/60 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5 shrink-0 min-w-36">
+                    <div className="flex flex-col items-center justify-center p-5 rounded-2xl bg-white/5 border border-white/5 shrink-0 min-w-36">
                         <MoonPhaseGraphic phase={phaseValue} size={84} />
-                        <span className="text-xs font-bold text-neutral-800 dark:text-neutral-200 mt-2 font-kantumruy">
+                        <span className="text-xs font-bold text-neutral-200 mt-2 font-kantumruy">
                             {lunarStrings.day}
                         </span>
-                        <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
+                        <span className="text-[11px] text-neutral-400 font-mono">
                             {phaseName} • {illuminationPct}
                         </span>
                     </div>
@@ -286,46 +286,46 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                 {/* Details Breakdown Grid */}
                 <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Lunar Specifications Card */}
-                    <div className="p-6 rounded-3xl bg-white/70 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-white/5 flex flex-col justify-between">
+                    <div className="p-6 rounded-3xl bg-neutral-900/40 border border-white/5 flex flex-col justify-between">
                         <div>
-                            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-neutral-200/50 dark:border-white/5">
-                                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400">
+                            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-white/5">
+                                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-400">
                                     <MoonStar className="w-4 h-4" />
                                 </div>
-                                <h2 className="text-base font-bold text-neutral-900 dark:text-white">
+                                <h2 className="text-base font-bold text-white">
                                     Khmer Lunar Arithmetic (កាលប្បវត្តិចន្ទគតិ)
                                 </h2>
                             </div>
 
                             <dl className="space-y-3 text-xs sm:text-sm">
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ថ្ងៃសប្តាហ៍ (Weekday)</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white font-kantumruy">{lunarStrings.weekday}</dd>
+                                    <dd className="font-bold text-white font-kantumruy">{lunarStrings.weekday}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ទី និង ដំណាក់ព្រះចន្ទ (Lunar Day)</dt>
-                                    <dd className="font-bold text-teal-600 dark:text-teal-400 font-kantumruy">{lunarStrings.day}</dd>
+                                    <dd className="font-bold text-teal-400 font-kantumruy">{lunarStrings.day}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ខែចន្ទគតិ (Lunar Month)</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white font-kantumruy">{lunarStrings.month}</dd>
+                                    <dd className="font-bold text-white font-kantumruy">{lunarStrings.month}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ឆ្នាំសត្វ (Animal Year)</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white font-kantumruy">{lunarStrings.year}</dd>
+                                    <dd className="font-bold text-white font-kantumruy">{lunarStrings.year}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ស័ក (Era Sak)</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white font-kantumruy">{lunarStrings.sak}</dd>
+                                    <dd className="font-bold text-white font-kantumruy">{lunarStrings.sak}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ពុទ្ធសករាជ (Buddhist Era)</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white font-kantumruy">ព.ស. {lunarStrings.era}</dd>
+                                    <dd className="font-bold text-white font-kantumruy">ព.ស. {lunarStrings.era}</dd>
                                 </div>
                                 {isBuddhistHolyDay && (
                                     <div className="flex justify-between items-center py-1">
                                         <dt className="text-neutral-500 font-medium">ឧបោសថសីល (Holy Day)</dt>
-                                        <dd className="font-bold text-amber-600 dark:text-amber-400 font-kantumruy">{holyDayLabel}</dd>
+                                        <dd className="font-bold text-amber-400 font-kantumruy">{holyDayLabel}</dd>
                                     </div>
                                 )}
                             </dl>
@@ -333,35 +333,35 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                     </div>
 
                     {/* Solar & Holiday Specifications Card */}
-                    <div className="p-6 rounded-3xl bg-white/70 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-white/5 flex flex-col justify-between">
+                    <div className="p-6 rounded-3xl bg-neutral-900/40 border border-white/5 flex flex-col justify-between">
                         <div>
-                            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-neutral-200/50 dark:border-white/5">
-                                <div className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-white/5">
+                                <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400">
                                     <Calendar className="w-4 h-4" />
                                 </div>
-                                <h2 className="text-base font-bold text-neutral-900 dark:text-white">
+                                <h2 className="text-base font-bold text-white">
                                     Gregorian & Official Observances
                                 </h2>
                             </div>
 
                             <dl className="space-y-3 text-xs sm:text-sm">
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">Gregorian Date</dt>
-                                    <dd className="font-semibold text-neutral-900 dark:text-white" suppressHydrationWarning>{intlFormatters.fullDate.format(selectedDate)}</dd>
+                                    <dd className="font-semibold text-white" suppressHydrationWarning>{intlFormatters.fullDate.format(selectedDate)}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">ISO-8601 Key</dt>
-                                    <dd className="font-mono text-neutral-900 dark:text-white font-semibold">{dateKey}</dd>
+                                    <dd className="font-mono text-white font-semibold">{dateKey}</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">Timezone Offset</dt>
-                                    <dd className="font-mono text-neutral-700 dark:text-neutral-300">UTC+07:00 (Indochina Time)</dd>
+                                    <dd className="font-mono text-neutral-300">UTC+07:00 (Indochina Time)</dd>
                                 </div>
-                                <div className="flex justify-between items-center py-1 border-b border-neutral-100 dark:border-white/5">
+                                <div className="flex justify-between items-center py-1 border-b border-white/5">
                                     <dt className="text-neutral-500 font-medium">Public Holiday</dt>
-                                    <dd className="font-bold text-neutral-900 dark:text-white">
+                                    <dd className="font-bold text-white">
                                         {holiday ? (
-                                            <span className="text-rose-600 dark:text-rose-400">{holiday.name}</span>
+                                            <span className="text-rose-400">{holiday.name}</span>
                                         ) : (
                                             <span className="text-neutral-400 font-normal">None</span>
                                         )}
@@ -370,7 +370,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                                 {holiday && khmerHolidayName && (
                                     <div className="flex justify-between items-center py-1">
                                         <dt className="text-neutral-500 font-medium">ឈ្មោះបុណ្យជាតិ</dt>
-                                        <dd className="font-bold text-rose-600 dark:text-rose-400 font-kantumruy">{khmerHolidayName}</dd>
+                                        <dd className="font-bold text-rose-400 font-kantumruy">{khmerHolidayName}</dd>
                                     </div>
                                 )}
                             </dl>
@@ -379,12 +379,12 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                 </div>
 
                 {/* Actions & Sharing Card */}
-                <div className="w-full flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-white/70 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-white/5">
+                <div className="w-full flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-neutral-900/40 border border-white/5">
                     <div className="flex flex-wrap items-center gap-2">
                         <button
                             type="button"
                             onClick={handleCopy}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors cursor-pointer"
                         >
                             {copied === 'copy' ? <Check className="w-4 h-4 text-teal-500" /> : <Copy className="w-4 h-4" />}
                             <span>{copied === 'copy' ? 'Copied Full Text!' : 'Copy Date Details'}</span>
@@ -393,7 +393,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                         <button
                             type="button"
                             onClick={handleICS}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors cursor-pointer"
                         >
                             <Download className="w-4 h-4" />
                             <span>Export (.ics)</span>
@@ -402,7 +402,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                         <button
                             type="button"
                             onClick={handleShare}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors cursor-pointer"
                         >
                             {copied === 'share' ? <Check className="w-4 h-4 text-teal-500" /> : <Share2 className="w-4 h-4" />}
                             <span>{copied === 'share' ? 'Link Copied!' : 'Share Page'}</span>
@@ -416,7 +416,7 @@ export function DateDetailView({ year, month, day, initialHolidays }: DateDetail
                             value={locale}
                             onChange={(e) => setLocale(e.target.value)}
                             aria-label="Select display locale"
-                            className="bg-neutral-100 dark:bg-white/5 border border-neutral-200/50 dark:border-white/10 text-neutral-900 dark:text-white rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none cursor-pointer"
+                            className="bg-white/5 border border-white/10 text-white rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none cursor-pointer"
                         >
                             <option value="km-KH">Khmer (km-KH)</option>
                             <option value="en-US">English (en-US)</option>
