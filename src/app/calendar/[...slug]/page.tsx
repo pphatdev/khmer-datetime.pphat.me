@@ -44,14 +44,18 @@ export async function generateStaticParams() {
         }
     }
 
-    // Always ensure current date and surrounding days are statically pre-rendered
-    const now = new Date();
-    const nowY = String(now.getFullYear());
-    const nowM = String(now.getMonth() + 1).padStart(2, '0');
-    const nowD = String(now.getDate()).padStart(2, '0');
-    paramsList.push({ slug: [nowY, nowM, nowD] });
-    paramsList.push({ slug: [nowY, String(now.getMonth() + 1), String(now.getDate())] });
-    paramsList.push({ slug: [nowY, nowM, String(now.getDate())] });
+    // Pre-render every day (/calendar/YYYY/MM/DD) in the target years. The site is a
+    // static export, so any day page not generated here does not exist in production.
+    for (const year of targetYears) {
+        const yStr = String(year);
+        for (let m = 1; m <= 12; m++) {
+            const mPad = String(m).padStart(2, '0');
+            const daysInMonth = new Date(year, m, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+                paramsList.push({ slug: [yStr, mPad, String(d).padStart(2, '0')] });
+            }
+        }
+    }
 
     // Deduplicate
     const seen = new Set<string>();
