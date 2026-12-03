@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createShootingStar, generateStars, shootingStarAt, starAlpha, starCount } from '@/lib/starfield';
+import { createShootingStar, generateStars, shootingStarAt, starAlpha, starCount, starScreenY, starSpeed, STAR_WRAP_MARGIN, streakLength, type Star } from '@/lib/starfield';
 
 describe('starfield', () => {
     it('scales the star count with area, within limits', () => {
@@ -38,5 +38,38 @@ describe('starfield', () => {
         expect(later.headX).toBeLessThan(early.headX);
         expect(later.headY).toBeGreaterThan(early.headY);
         expect(later.opacity).toBeGreaterThan(0);
+    });
+
+    describe('scrolling', () => {
+        const star = (depth: number, y = 0.5): Star => ({ x: 0.5, y, radius: 1, alpha: 1, twinkle: 1, phase: 0, tint: [255, 255, 255], depth });
+
+        it('moves near stars faster than far ones', () => {
+            expect(starSpeed(1)).toBeGreaterThan(starSpeed(0.5));
+            expect(starSpeed(0.5)).toBeGreaterThan(starSpeed(0));
+            const height = 800;
+            const far = starScreenY(star(0), height, 0) - starScreenY(star(0), height, 100);
+            const near = starScreenY(star(1), height, 0) - starScreenY(star(1), height, 100);
+            expect(near).toBeGreaterThan(far);
+        });
+
+        it('wraps stars around the viewport so the field never runs out', () => {
+            const height = 800;
+            for (const scroll of [0, 500, 12_345, 99_999, -300]) {
+                for (const depth of [0, 0.3, 1]) {
+                    const y = starScreenY(star(depth, 0.9), height, scroll);
+                    expect(y).toBeGreaterThanOrEqual(-STAR_WRAP_MARGIN);
+                    expect(y).toBeLessThan(height + STAR_WRAP_MARGIN);
+                }
+            }
+        });
+
+        it('streaks only near stars during fast scrolling, with a cap', () => {
+            expect(streakLength(star(1), 50)).toBe(0);
+            expect(streakLength(star(0), 500)).toBe(0);
+            expect(streakLength(star(1), 500)).toBeGreaterThan(0);
+            expect(streakLength(star(1), 2000)).toBeGreaterThan(10);
+            expect(streakLength(star(1), -2000)).toBe(streakLength(star(1), 2000));
+            expect(streakLength(star(1), 100_000)).toBe(70);
+        });
     });
 });

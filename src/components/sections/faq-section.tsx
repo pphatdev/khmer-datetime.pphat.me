@@ -241,7 +241,7 @@ function HighlightedCode({ code }: { code: string }) {
     };
 
     return (
-        <div className="relative group bg-[#0d1117] dark:bg-neutral-950 rounded-xl border border-neutral-200/10 dark:border-white/10 mt-3 overflow-hidden shadow-lg">
+        <div className="relative group bg-neutral-950 rounded-xl border border-white/10 mt-3 overflow-hidden shadow-lg">
             <div className="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-white/5 text-[11px] font-mono text-neutral-400">
                 <span className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-teal-500/80 inline-block shadow-sm shadow-teal-500/50" />
@@ -313,26 +313,26 @@ export function FaqSection() {
             />
 
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 dark:border-white/10 pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-2xl border border-teal-500/20">
+                        <div className="p-2.5 bg-teal-500/10 text-teal-400 rounded-2xl border border-teal-500/20">
                             <HelpCircle className="w-5 h-5" />
                         </div>
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-400">
                             Knowledge Base & FAQ
                         </span>
                     </div>
-                    <h2 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
+                    <h2 className="text-3xl font-extrabold text-white tracking-tight">
                         Frequently Asked Questions
                     </h2>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                    <p className="text-sm text-neutral-400 max-w-2xl">
                         Explore key architectural points, Soriyatra astronomical formulas, token mappings, and multi-runtime integration details.
                     </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Schema.org Validated
                     </span>
                 </div>
@@ -349,8 +349,8 @@ export function FaqSection() {
                             onClick={() => setSelectedCategory(cat.id)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 border cursor-pointer ${
                                 isActive
-                                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 border-transparent shadow-md"
-                                    : "bg-neutral-100 dark:bg-neutral-900/50 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-white/5 hover:border-teal-500/30 hover:text-neutral-900 dark:hover:text-white"
+                                    ? "bg-white text-neutral-950 border-transparent shadow-md"
+                                    : "bg-neutral-900/50 text-neutral-400 border-white/5 hover:border-teal-500/30 hover:text-white"
                             }`}
                         >
                             <Icon className="w-3.5 h-3.5" />
@@ -369,8 +369,8 @@ export function FaqSection() {
                             key={faq.id}
                             className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                                 isOpen
-                                    ? "bg-white dark:bg-neutral-900/70 border-teal-500/40 shadow-xl shadow-teal-500/5"
-                                    : "bg-neutral-50/70 dark:bg-neutral-900/30 border-neutral-200 dark:border-white/5 hover:border-neutral-300 dark:hover:border-white/10"
+                                    ? "bg-neutral-900/70 border-teal-500/40 shadow-xl shadow-teal-500/5"
+                                    : "bg-neutral-900/30 border-white/5 hover:border-white/10"
                             } ${faq.isFeatured ? "ring-1 ring-teal-500/20" : ""}`}
                         >
                             <button
@@ -379,11 +379,11 @@ export function FaqSection() {
                                 aria-expanded={isOpen}
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-wrap">
-                                    <span className="text-base font-bold text-neutral-900 dark:text-white leading-snug">
+                                    <span className="text-base font-bold text-white leading-snug">
                                         {faq.question}
                                     </span>
                                     {faq.badge && (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 w-fit">
+                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20 w-fit">
                                             {faq.isFeatured && <Star className="w-3 h-3 fill-teal-500/30 text-teal-500" />}
                                             {faq.badge}
                                         </span>
@@ -391,22 +391,22 @@ export function FaqSection() {
                                 </div>
                                 <div className={`p-1.5 rounded-full transition-transform duration-300 shrink-0 ${
                                     isOpen 
-                                        ? "bg-teal-500/20 text-teal-600 dark:text-teal-400 rotate-180" 
-                                        : "bg-neutral-200 dark:bg-white/10 text-neutral-500 dark:text-neutral-400"
+                                        ? "bg-teal-500/20 text-teal-400 rotate-180" 
+                                        : "bg-white/10 text-neutral-400"
                                 }`}>
                                     <ChevronDown className="w-4 h-4" />
                                 </div>
                             </button>
 
                             {isOpen && (
-                                <div className="px-5 pb-5 pt-1 flex flex-col gap-4 border-t border-neutral-100 dark:border-white/5 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed animate-in fade-in-50 duration-200">
+                                <div className="px-5 pb-5 pt-1 flex flex-col gap-4 border-t border-white/5 text-sm text-neutral-300 leading-relaxed animate-in fade-in-50 duration-200">
                                     {/* Best Point Highlight Card */}
-                                    <div className="flex items-start gap-3 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-950 dark:text-teal-100 text-xs sm:text-sm font-medium shadow-sm">
-                                        <div className="p-1 rounded-md bg-teal-500/20 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5">
+                                    <div className="flex items-start gap-3 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-100 text-xs sm:text-sm font-medium shadow-sm">
+                                        <div className="p-1 rounded-md bg-teal-500/20 text-teal-400 shrink-0 mt-0.5">
                                             <Zap className="w-3.5 h-3.5 fill-teal-500/40" />
                                         </div>
                                         <div>
-                                            <span className="font-bold text-teal-700 dark:text-teal-300 mr-1.5 uppercase tracking-wider text-[10px] font-mono">
+                                            <span className="font-bold text-teal-300 mr-1.5 uppercase tracking-wider text-[10px] font-mono">
                                                 Key Highlight:
                                             </span>
                                             {faq.bestPoint}

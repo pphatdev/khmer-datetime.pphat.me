@@ -8,6 +8,8 @@ import Footer from "@/components/sections/footer";
 import Header from "@/components/sections/header";
 import { TodaySection } from "@/components/home/today-section";
 import { SpaceBackground } from "@/components/home/space-background";
+import { Reveal } from "@/components/home/reveal";
+import { ChevronDown } from "lucide-react";
 import { UpcomingSection } from "@/components/home/upcoming-section";
 import { DeveloperSection } from "@/components/home/developer-section";
 import { PlaygroundSection } from "@/components/sections/playground-section";
@@ -40,26 +42,40 @@ export default function HomeContent() {
 
     return (
         <div className="min-h-screen font-sans w-full selection:bg-teal-500/30 relative">
-            {/* Background Elements */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <SpaceBackground />
-
-                {/* Soft brand glows further down the page */}
-                <div className="absolute top-[30%] left-[-10%] w-150 h-150 opacity-10 dark:opacity-20 blur-[150px] bg-teal-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
-                <div className="absolute top-[60%] right-[-10%] w-150 h-150 opacity-10 dark:opacity-20 blur-[150px] bg-sky-500 rounded-full mix-blend-multiply dark:mix-blend-screen" />
-            </div>
+            {/* Fixed night sky behind the whole page; layers move with scroll */}
+            <SpaceBackground />
 
             <Header />
 
             <main className="relative z-10 flex flex-col items-center pt-20 sm:pt-28 pb-24 px-4 sm:px-8 w-full max-w-6xl mx-auto gap-20 sm:gap-28">
-                <TodaySection now={now} holidays={holidayList} />
-                <UpcomingSection now={now} holidays={holidayList} holidaysLoaded={holidays !== null} />
-                <DeveloperSection />
-                <PlaygroundSection mounted={mounted} now={now} />
-                <FaqSection />
+                {/* Hero fills the first screen; the cue fades out as the journey starts */}
+                <div className="relative w-full min-h-[calc(100svh-8rem)] flex flex-col justify-center pb-16">
+                    <TodaySection now={now} holidays={holidayList} />
+                    <a
+                        href="#upcoming"
+                        className="scroll-fade absolute bottom-0 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1 text-xs font-medium uppercase tracking-[0.25em] text-neutral-400 hover:text-teal-300 transition-colors"
+                    >
+                        Scroll to explore
+                        <ChevronDown className="animate-scroll-cue w-4 h-4" />
+                    </a>
+                </div>
+                <Reveal>
+                    <UpcomingSection now={now} holidays={holidayList} holidaysLoaded={holidays !== null} />
+                </Reveal>
+                <Reveal>
+                    <DeveloperSection />
+                </Reveal>
+                <Reveal>
+                    <PlaygroundSection mounted={mounted} now={now} />
+                </Reveal>
+                <Reveal>
+                    <FaqSection />
+                </Reveal>
             </main>
 
-            <Footer />
+            <div className="relative z-10">
+                <Footer />
+            </div>
         </div>
     );
 }

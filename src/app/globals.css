@@ -19,26 +19,44 @@
 
 
 /*
- * Color system: "moonlit night"
- * - neutral: cool, slightly navy greys (overrides Tailwind's pure-grey neutral scale site-wide)
- * - night:   deep navy page background for dark mode
- * - teal:    brand and primary actions, paired with sky in gradients
+ * Color system: "deep ocean space" (dark only), built from five reference colors:
+ *   #06233B deep navy   -> teal-950 (and the tone of neutral-900 / night)
+ *   #04476A ocean blue  -> teal-800
+ *   #5B93AE steel blue  -> teal-600
+ *   #9ECDDC pale cyan   -> teal-300 (slightly brighter so highlighted text glows)
+ *   #CDD8E0 mist grey   -> neutral-300
+ * - neutral: steel-blue greys. neutral-500 is 6:1 on night and 5.4:1 on cards (WCAG AA).
+ * - night:   near-black navy page background, darker than every neutral
+ * - teal:    the brand scale, redefined as ocean/cyan blues; 400 is the cyan rim-glow highlight.
+ *            Components keep their teal-* class names.
  * - amber:   lunar and Buddhist holy day accents (moonlight)
  * - rose:    public holidays
  */
 @theme {
-    --color-neutral-50: oklch(0.985 0.003 264);
-    --color-neutral-100: oklch(0.967 0.006 264);
-    --color-neutral-200: oklch(0.926 0.012 264);
-    --color-neutral-300: oklch(0.87 0.018 264);
-    --color-neutral-400: oklch(0.711 0.028 264);
-    --color-neutral-500: oklch(0.556 0.034 265);
-    --color-neutral-600: oklch(0.446 0.034 265);
-    --color-neutral-700: oklch(0.372 0.034 266);
-    --color-neutral-800: oklch(0.28 0.034 266);
-    --color-neutral-900: oklch(0.212 0.032 267);
-    --color-neutral-950: oklch(0.16 0.028 268);
-    --color-night: oklch(0.135 0.026 268);
+    --color-neutral-50: oklch(0.985 0.004 240);
+    --color-neutral-100: oklch(0.96 0.008 240);
+    --color-neutral-200: oklch(0.925 0.012 239);
+    --color-neutral-300: oklch(0.876 0.016 239.1);
+    --color-neutral-400: oklch(0.76 0.024 238);
+    --color-neutral-500: oklch(0.645 0.03 238);
+    --color-neutral-600: oklch(0.51 0.036 240);
+    --color-neutral-700: oklch(0.4 0.042 243);
+    --color-neutral-800: oklch(0.31 0.048 245);
+    --color-neutral-900: oklch(0.25 0.045 248);
+    --color-neutral-950: oklch(0.2 0.042 249);
+    --color-night: oklch(0.155 0.04 250);
+
+    --color-teal-50: oklch(0.97 0.018 215);
+    --color-teal-100: oklch(0.935 0.035 217);
+    --color-teal-200: oklch(0.88 0.06 218);
+    --color-teal-300: oklch(0.82 0.08 220);
+    --color-teal-400: oklch(0.76 0.1 224);
+    --color-teal-500: oklch(0.68 0.095 228);
+    --color-teal-600: oklch(0.635 0.072 230.2);
+    --color-teal-700: oklch(0.5 0.08 236);
+    --color-teal-800: oklch(0.379 0.084 239.7);
+    --color-teal-900: oklch(0.31 0.07 244);
+    --color-teal-950: oklch(0.249 0.057 247.5);
 }
 
 @theme inline {
@@ -86,73 +104,43 @@
 }
 
 :root {
-    --background: oklch(0.985 0.003 264);
-    --foreground: oklch(0.16 0.028 268);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.16 0.028 268);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.16 0.028 268);
-    --primary: oklch(0.6 0.118 184.7);
-    --primary-foreground: oklch(0.985 0.003 264);
-    --secondary: oklch(0.967 0.006 264);
-    --secondary-foreground: oklch(0.212 0.032 267);
-    --muted: oklch(0.967 0.006 264);
-    --muted-foreground: oklch(0.556 0.034 265);
-    --accent: oklch(0.953 0.051 180.8);
-    --accent-foreground: oklch(0.386 0.063 188.4);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.926 0.012 264);
-    --input: oklch(0.926 0.012 264);
-    --ring: oklch(0.704 0.14 182.5);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    /* Dark is the only theme. <html> always carries the "dark" class. Values mirror the palette above. */
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --background: oklch(0.155 0.04 250);
+    --foreground: oklch(0.985 0.004 240);
+    --card: oklch(0.25 0.045 248);
+    --card-foreground: oklch(0.985 0.004 240);
+    --popover: oklch(0.25 0.045 248);
+    --popover-foreground: oklch(0.985 0.004 240);
+    --primary: oklch(0.76 0.1 224);
+    --primary-foreground: oklch(0.2 0.042 249);
+    --secondary: oklch(0.31 0.048 245);
+    --secondary-foreground: oklch(0.985 0.004 240);
+    --muted: oklch(0.31 0.048 245);
+    --muted-foreground: oklch(0.76 0.024 238);
+    --accent: oklch(0.379 0.084 239.7);
+    --accent-foreground: oklch(0.88 0.06 218);
+    --destructive: oklch(0.712 0.194 13.4);
+    --border: oklch(0.876 0.016 239.1 / 10%);
+    --input: oklch(0.876 0.016 239.1 / 15%);
+    --ring: oklch(0.68 0.095 228);
+    /* Charts: cyan glow, steel blue, pale cyan, moonlight amber, rose */
+    --chart-1: oklch(0.76 0.1 224);
+    --chart-2: oklch(0.635 0.072 230.2);
+    --chart-3: oklch(0.88 0.06 218);
+    --chart-4: oklch(0.828 0.189 84.4);
+    --chart-5: oklch(0.712 0.194 13.4);
+    --sidebar: oklch(0.2 0.042 249);
+    --sidebar-foreground: oklch(0.985 0.004 240);
+    --sidebar-primary: oklch(0.76 0.1 224);
+    --sidebar-primary-foreground: oklch(0.2 0.042 249);
+    --sidebar-accent: oklch(0.31 0.048 245);
+    --sidebar-accent-foreground: oklch(0.985 0.004 240);
+    --sidebar-border: oklch(0.876 0.016 239.1 / 10%);
+    --sidebar-ring: oklch(0.68 0.095 228);
 }
 
-.dark {
-    --background: oklch(0.135 0.026 268);
-    --foreground: oklch(0.985 0.003 264);
-    --card: oklch(0.18 0.03 267);
-    --card-foreground: oklch(0.985 0.003 264);
-    --popover: oklch(0.18 0.03 267);
-    --popover-foreground: oklch(0.985 0.003 264);
-    --primary: oklch(0.777 0.152 181.9);
-    --primary-foreground: oklch(0.16 0.028 268);
-    --secondary: oklch(0.28 0.034 266);
-    --secondary-foreground: oklch(0.985 0.003 264);
-    --muted: oklch(0.28 0.034 266);
-    --muted-foreground: oklch(0.711 0.028 264);
-    --accent: oklch(0.277 0.046 192.5);
-    --accent-foreground: oklch(0.91 0.096 180.4);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(0.926 0.012 264 / 10%);
-    --input: oklch(0.926 0.012 264 / 15%);
-    --ring: oklch(0.6 0.118 184.7);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-}
+
 
 @layer base {
     * {
@@ -165,6 +153,19 @@
 
     html {
         @apply font-sans;
+        /* Native controls (checkboxes, date inputs) and scrollbars follow the palette */
+        accent-color: var(--color-teal-400);
+        scrollbar-color: var(--color-neutral-700) var(--color-night);
+    }
+
+    ::selection {
+        background-color: oklch(0.76 0.1 224 / 30%);
+        color: var(--color-white);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-teal-400);
+        outline-offset: 2px;
     }
 }
 /* Gentle hover for the 3D moon on the home page */
@@ -207,5 +208,59 @@
 @media (prefers-reduced-motion: reduce) {
     .animate-orbit {
         animation: none;
+    }
+}
+
+/*
+ * Scroll-linked space effects on the home page. `--scroll` (unitless pixels) is set on <html>
+ * by SpaceBackground; everything here is disabled when the visitor prefers reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    /* Background layer moving at `--speed` times the scroll distance */
+    .parallax {
+        transform: translate3d(0, calc(var(--scroll, 0) * var(--speed, 0) * -1px), 0);
+        will-change: transform;
+    }
+
+    /* The hero moon sinks, shrinks and fades as the visitor leaves the hero */
+    .scroll-recede {
+        --recede: min(var(--scroll, 0), 900);
+        transform: translate3d(0, calc(var(--recede) * 0.3px), 0) scale(calc(1 - var(--recede) * 0.00045));
+        opacity: calc(1 - var(--recede) * 0.0009);
+        will-change: transform, opacity;
+    }
+
+    /* Fades out over the first 250px of scrolling */
+    .scroll-fade {
+        opacity: calc(1 - min(var(--scroll, 0), 250) / 250);
+    }
+
+    /* Sections rise into view (see Reveal); only content below the fold starts hidden */
+    [data-reveal] {
+        transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
+    }
+
+    [data-reveal="hidden"] {
+        opacity: 0;
+        transform: translate3d(0, 56px, 0) scale(0.97);
+        filter: blur(6px);
+    }
+}
+
+@keyframes scroll-cue {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(6px);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .animate-scroll-cue {
+        animation: scroll-cue 2s ease-in-out infinite;
     }
 }

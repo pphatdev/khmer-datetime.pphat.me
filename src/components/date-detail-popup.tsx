@@ -138,8 +138,8 @@ export function TabButton({ active, onClick, icon, label }: { active: boolean; o
             className={cn(
                 "flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                 active
-                    ? "bg-white dark:bg-neutral-800 text-teal-600 dark:text-teal-400 shadow-xs"
-                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                    ? "bg-neutral-800 text-teal-400 shadow-xs"
+                    : "text-neutral-400 hover:text-white"
             )}
         >
             {icon}
@@ -151,13 +151,13 @@ export function TabButton({ active, onClick, icon, label }: { active: boolean; o
 export function DetailRow({ khmer, english, value }: { khmer?: string; english: string; value: string }) {
     return (
         <>
-            <dt className="flex flex-col justify-center py-2 border-b border-neutral-100 dark:border-white/5">
+            <dt className="flex flex-col justify-center py-2 border-b border-white/5">
                 {khmer && (
-                    <span className="font-kantumruy text-sm text-neutral-700 dark:text-neutral-300 leading-none">{khmer}</span>
+                    <span className="font-kantumruy text-sm text-neutral-300 leading-none">{khmer}</span>
                 )}
                 <span className={cn("text-[9px] uppercase tracking-widest text-neutral-400", khmer && "mt-1")}>{english}</span>
             </dt>
-            <dd className="text-neutral-900 dark:text-neutral-100 font-semibold text-right py-2 border-b border-neutral-100 dark:border-white/5 font-kantumruy leading-snug">
+            <dd className="text-neutral-100 font-semibold text-right py-2 border-b border-white/5 font-kantumruy leading-snug">
                 {value}
             </dd>
         </>
@@ -172,8 +172,8 @@ export function ActionButton({ onClick, icon, label, success }: { onClick: () =>
             className={cn(
                 "flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border",
                 success
-                    ? "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/40"
-                    : "bg-white dark:bg-white/5 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-white/10 hover:bg-neutral-50 dark:hover:bg-white/10 hover:border-teal-500/40 hover:text-teal-600 dark:hover:text-teal-400"
+                    ? "bg-teal-500/10 text-teal-400 border-teal-500/40"
+                    : "bg-white/5 text-neutral-200 border-white/10 hover:bg-white/10 hover:border-teal-500/40 hover:text-teal-400"
             )}
         >
             {icon}
@@ -367,17 +367,17 @@ export const DateDetailPopup = memo(function DateDetailPopup({
 
             <div
                 className={cn(
-                    "relative w-full sm:w-130 max-h-[92vh] flex flex-col overflow-hidden bg-white/95 dark:bg-neutral-900/95 backdrop-blur-2xl border-t sm:border border-neutral-200 dark:border-white/10 sm:rounded-3xl rounded-t-3xl shadow-2xl transition-all duration-300 ease-out pointer-events-auto",
+                    "relative w-full sm:w-130 max-h-[92vh] flex flex-col overflow-hidden bg-neutral-900/95 backdrop-blur-2xl border-t sm:border border-white/10 sm:rounded-3xl rounded-t-3xl shadow-2xl transition-all duration-300 ease-out pointer-events-auto",
                     selectedDate ? "translate-y-0 scale-100" : "translate-y-full sm:translate-y-8 sm:scale-95 opacity-0"
                 )}
             >
-                <div className="sm:hidden w-12 h-1.5 rounded-full bg-neutral-300 dark:bg-white/20 mx-auto mt-3 mb-1 shrink-0" />
+                <div className="sm:hidden w-12 h-1.5 rounded-full bg-white/20 mx-auto mt-3 mb-1 shrink-0" />
 
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close details"
-                    className="absolute top-3 right-3 z-20 p-2 rounded-xl bg-white/60 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer backdrop-blur-md"
+                    className="absolute top-3 right-3 z-20 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer backdrop-blur-md"
                 >
                     <X className="w-4 h-4" />
                 </button>
@@ -404,23 +404,23 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                             </div>
 
                             <div className="relative mt-4 text-center max-w-full">
-                                <p className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white font-kantumruy leading-snug px-4">
+                                <p className="text-base sm:text-lg font-bold text-white font-kantumruy leading-snug px-4">
                                     {lunarStrings.full}
                                 </p>
-                                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1.5 font-medium">
+                                <p className="text-xs sm:text-sm text-neutral-400 mt-1.5 font-medium">
                                     {intlFormatters.fullDate.format(selectedDate)}
                                 </p>
-                                <div className="flex items-center justify-center gap-2 mt-2.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                                <div className="flex items-center justify-center gap-2 mt-2.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
                                     <span className="inline-flex items-center gap-1"><Moon className="w-3 h-3" /> {phaseName}</span>
-                                    <span className="w-1 h-1 rounded-full bg-neutral-300 dark:bg-neutral-600" />
-                                    <span className="font-kantumruy normal-case tracking-normal text-xs text-neutral-700 dark:text-neutral-300">
+                                    <span className="w-1 h-1 rounded-full bg-neutral-600" />
+                                    <span className="font-kantumruy normal-case tracking-normal text-xs text-neutral-300">
                                         {lunarStrings.day}
                                     </span>
                                 </div>
 
                                 {/* Buddhist Holy Day Badge (ថ្ងៃសីល: ៨កើត, ១៥កើត, ៨រោច, ១៥រោច/១៤រោច) */}
                                 {isBuddhistHolyDay && (
-                                    <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 shadow-sm backdrop-blur-md">
+                                    <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-200 shadow-sm backdrop-blur-md">
                                         <Image
                                             src="/buddha.png"
                                             alt="ថ្ងៃសីល"
@@ -438,13 +438,13 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                             {hasHoliday && (
                                 <div className="relative mt-4 w-full flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-linear-to-r from-rose-500/10 via-amber-500/10 to-rose-500/10 border border-rose-500/25">
                                     <div className="p-1.5 rounded-lg bg-rose-500/20 shrink-0">
-                                        <Sparkles className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                                        <Sparkles className="w-3.5 h-3.5 text-rose-400" />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 leading-none">
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300 leading-none">
                                             Official Public Holiday
                                         </p>
-                                        <p className="text-sm font-bold text-neutral-900 dark:text-white truncate mt-0.5">
+                                        <p className="text-sm font-bold text-white truncate mt-0.5">
                                             {holiday!.name}
                                         </p>
                                     </div>
@@ -454,7 +454,7 @@ export const DateDetailPopup = memo(function DateDetailPopup({
 
                         {/* Tabs */}
                         <div className="px-4 sm:px-6 shrink-0">
-                            <div className="flex items-center gap-1 p-1 bg-neutral-100/80 dark:bg-white/5 rounded-xl border border-neutral-200/50 dark:border-white/5">
+                            <div className="flex items-center gap-1 p-1 bg-white/5 rounded-xl border border-white/5">
                                 <TabButton active={activeTab === 'lunar'} onClick={() => setTab('lunar')} icon={<MoonStar className="w-3.5 h-3.5" />} label="Lunar" />
                                 <TabButton active={activeTab === 'gregorian'} onClick={() => setTab('gregorian')} icon={<Globe className="w-3.5 h-3.5" />} label="Gregorian" />
                                 {hasHoliday && (
@@ -490,9 +490,9 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                                 <div className="space-y-3 text-sm">
                                     <div>
                                         <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">Name</p>
-                                        <p className="font-bold text-neutral-900 dark:text-white">{holiday.name}</p>
+                                        <p className="font-bold text-white">{holiday.name}</p>
                                         {khmerHolidayName && (
-                                            <p className="text-teal-600 dark:text-teal-400 font-kantumruy mt-0.5 leading-snug">{khmerHolidayName}</p>
+                                            <p className="text-teal-400 font-kantumruy mt-0.5 leading-snug">{khmerHolidayName}</p>
                                         )}
                                         {shortKhmerHolidayName && shortKhmerHolidayName !== khmerHolidayName && (
                                             <p className="text-xs text-neutral-500 mt-1">
@@ -502,15 +502,15 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                                         )}
                                     </div>
                                     <div className="grid grid-cols-3 gap-2">
-                                        <div className="p-2.5 rounded-xl bg-neutral-100/60 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                                        <div className="p-2.5 rounded-xl bg-white/5 border border-white/5">
                                             <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">Country</p>
                                             <p className="font-mono text-xs font-bold">{holiday.countryCode}</p>
                                         </div>
-                                        <div className="p-2.5 rounded-xl bg-neutral-100/60 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                                        <div className="p-2.5 rounded-xl bg-white/5 border border-white/5">
                                             <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">National</p>
                                             <p className="text-xs font-bold">{holiday.nationalHoliday ? 'Yes' : 'No'}</p>
                                         </div>
-                                        <div className="p-2.5 rounded-xl bg-neutral-100/60 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                                        <div className="p-2.5 rounded-xl bg-white/5 border border-white/5">
                                             <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">ISO</p>
                                             <p className="font-mono text-[10px] font-bold">{holiday.date}</p>
                                         </div>
@@ -520,7 +520,7 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                                             <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">Types</p>
                                             <div className="flex flex-wrap gap-1">
                                                 {holiday.holidayTypes.map(t => (
-                                                    <span key={t} className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20">{t}</span>
+                                                    <span key={t} className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-rose-500/10 text-rose-400 border border-rose-500/20">{t}</span>
                                                 ))}
                                             </div>
                                         </div>
@@ -530,7 +530,7 @@ export const DateDetailPopup = memo(function DateDetailPopup({
                         </div>
 
                         {/* Actions */}
-                        <div className="px-4 sm:px-6 py-3 border-t border-neutral-200/60 dark:border-white/10 bg-neutral-50/60 dark:bg-white/2 flex items-center gap-2 shrink-0">
+                        <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-white/2 flex items-center gap-2 shrink-0">
                             <ActionButton
                                 onClick={handleCopy}
                                 icon={copied === 'copy' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}

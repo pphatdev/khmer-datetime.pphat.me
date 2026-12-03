@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Kantumruy_Pro, Poppins } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
 
 const kantumruyPro = Kantumruy_Pro({ 
     subsets: ['khmer'], 
@@ -14,6 +13,12 @@ const poppins = Poppins({
     weight: ['300', '400', '500', '600', '700', '800'],
     variable: '--font-poppins'
 });
+
+/** Browser UI (mobile address bar, PWA title bar) matches the night background */
+export const viewport: Viewport = {
+    themeColor: "#010d1c",
+    colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://khmer-datetime.pphat.me"),
@@ -208,19 +213,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="km" className={cn(poppins.variable, kantumruyPro.variable, "font-sans")} suppressHydrationWarning>
-            <body className="min-h-screen flex items-center justify-center relative overflow-x-hidden bg-neutral-50 dark:bg-night text-neutral-900 dark:text-white transition-colors duration-300">
+        <html lang="km" className={cn(poppins.variable, kantumruyPro.variable, "font-sans dark")} style={{ colorScheme: "dark" }}>
+            <body className="min-h-screen flex items-center justify-center relative overflow-x-hidden bg-night text-white ">
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                >
-                    {children}
-                </ThemeProvider>
+                {children}
             </body>
         </html>
     );
